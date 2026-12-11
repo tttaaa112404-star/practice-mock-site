@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hair Salon RICHE | 表参道のヘアサロン</title>
+  <meta name="description" content="東京・表参道の美容サロン Hair Salon RICHE（ヘアサロン リッシュ）。あなたの美しさを、引き出す。">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 100px;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+
+    .hero__bg.loaded {
+      transform: scale(1);
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right,
+          rgba(26, 26, 26, 0.72) 0%,
+          rgba(26, 26, 26, 0.28) 60%,
+          rgba(26, 26, 26, 0.0) 100%);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding-left: 80px;
+      max-width: 680px;
+    }
+
+    .hero__label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp .9s .3s forwards;
+    }
+
+    .hero__copy {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.5;
+      letter-spacing: .08em;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp .9s .5s forwards;
+    }
+
+    .hero__copy em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1em;
+      color: var(--gold);
+    }
+
+    .hero__sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .75);
+      letter-spacing: .12em;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp .9s .7s forwards;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .9s .9s forwards;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 36px;
+      right: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      color: rgba(255, 255, 255, .55);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 60px;
+      background: rgba(255, 255, 255, .35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 0;
+      width: 1px;
+      height: 100%;
+      background: var(--gold);
+      animation: scrollLine 2s 1.4s infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        top: -60px;
+      }
+
+      100% {
+        top: 60px;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero__content {
+        padding-left: 24px;
+        padding-right: 24px;
+        max-width: 100%;
+      }
+
+      .hero {
+        padding-bottom: 80px;
+      }
+
+      .hero__overlay {
+        background: rgba(26, 26, 26, 0.55);
+      }
+
+      .hero__scroll {
+        right: 20px;
+      }
+    }
+
+    /* ===== CONCEPT ===== */
+    .concept-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .concept__img {
+      position: relative;
+    }
+
+    .concept__img img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+
+    .concept__img::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: 20px;
+      bottom: 20px;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+
+    .concept__text {}
+
+    .concept__body {
+      font-size: 15px;
+      color: #444;
+      line-height: 2.2;
+      letter-spacing: .05em;
+      margin-bottom: 48px;
+    }
+
+    .concept__quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: .05em;
+      border-left: 2px solid var(--gold);
+      padding-left: 24px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .concept-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .concept__img::before {
+        display: none;
+      }
+    }
+
+    /* ===== STYLISTS ===== */
+    .stylists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 72px;
+    }
+
+    .stylist-card {
+      text-align: center;
+    }
+
+    .stylist-card__img-wrap {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .stylist-card__img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .stylist-card:hover .stylist-card__img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .stylist-card__img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 26, 26, 0);
+      transition: background 0.4s ease;
+    }
+
+    .stylist-card:hover .stylist-card__img-wrap::after {
+      background: rgba(26, 26, 26, 0.12);
+    }
+
+    .stylist-card__title {
+      font-size: 11px;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .stylist-card__name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: .1em;
+      margin-bottom: 6px;
+    }
+
+    .stylist-card__name-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: .2em;
+      color: var(--gray-dk);
+      margin-bottom: 20px;
+    }
+
+    .stylist-card__comment {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.9;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 900px) {
+      .stylists-grid {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    /* ===== NEWS ===== */
+    .news-list {
+      margin-top: 56px;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 160px 100px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--gray-md);
+      transition: background var(--transition);
+    }
+
+    .news-item:first-child {
+      border-top: 1px solid var(--gray-md);
+    }
+
+    .news-item:hover {
+      background: var(--gray);
+      padding-left: 16px;
+      padding-right: 16px;
+      margin: 0 -16px;
+    }
+
+    .news-item__date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: .1em;
+      color: var(--gray-dk);
+    }
+
+    .news-item__cat {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: .15em;
+      padding: 4px 12px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .news-item__title {
+      font-size: 14px;
+      letter-spacing: .05em;
+      color: var(--black);
+    }
+
+    .news-more {
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    @media (max-width: 600px) {
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 20px 0;
+      }
+
+      .news-item:hover {
+        padding-left: 0;
+        padding-right: 0;
+        margin: 0;
+      }
+    }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      background: var(--black);
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .cta-banner__en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      letter-spacing: .15em;
+      color: rgba(255, 255, 255, .08);
+      margin-bottom: -24px;
+      display: block;
+      line-height: 1;
+    }
+
+    .cta-banner__title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: .15em;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner__sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .55);
+      letter-spacing: .1em;
+      margin-bottom: 48px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================ HEADER -->
+  <header class="site-header" id="site-header">
+    <a href="index.html" class="site-logo">
+      <span class="site-logo__en">HAIR SALON RICHE</span>
+      <span class="site-logo__ja">ヘアサロン　リッシュ</span>
+    </a>
+    <nav class="site-nav">
+      <ul class="site-nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu &amp; Price</a></li>
+        <li><a href="salon.html">Salon Info</a></li>
+      </ul>
+      <a href="#reserve" class="btn btn--fill nav-reserve">ご予約</a>
+    </nav>
+    <button class="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav -->
+  <nav class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu &amp; Price</a>
+    <a href="salon.html">Salon Info</a>
+    <a href="#reserve" class="btn btn--fill" style="margin-top:16px;min-width:160px;">ご予約</a>
+  </nav>
+
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="top">
+    <div class="hero__bg" id="heroBg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <span class="hero__label">Hair Salon RICHE — Omotesando, Tokyo</span>
+      <h1 class="hero__copy">
+        あなたの美しさを、<br>
+        <em>引き出す。</em>
+      </h1>
+      <p class="hero__sub">東京・表参道 / 完全予約制のプレミアムヘアサロン</p>
+      <div class="hero__actions">
+        <a href="#reserve" class="btn btn--fill">ご予約はこちら</a>
+        <a href="menu.html" class="btn">メニューを見る</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================ CONCEPT -->
+  <section class="section" id="concept">
+    <div class="container">
+      <div class="concept-inner">
+        <div class="concept__img reveal">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80&auto=format&fit=crop"
+            alt="サロン内観" loading="lazy">
+        </div>
+        <div class="concept__text reveal reveal-delay-1">
+          <span class="section-label">Our Philosophy</span>
+          <h2 class="section-title">髪と向き合う、<br>という贅沢。</h2>
+          <div class="divider"></div>
+          <p class="concept__body">
+            Hair Salon RICHEは、表参道という文化の交差点に立つ、完全予約制のプレミアムヘアサロンです。<br><br>
+            私たちが大切にしているのは、ひとりひとりの髪質・骨格・ライフスタイルを丁寧に読み解き、その方だけの美しさをデザインすること。<br><br>
+            トレンドを追いながらも、流行に流されない。時を重ねるごとに洗練されていく——そんなスタイルをご提案します。
+          </p>
+          <blockquote class="concept__quote">
+            "Beauty is not in the face;<br>beauty is a light in the heart."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STYLISTS -->
+  <section class="section section--gray" id="stylists">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label section-label--center">Our Team</span>
+        <h2 class="section-title section-title--center">スタイリスト紹介</h2>
+        <div class="divider divider--center"></div>
+      </div>
+
+      <div class="stylists-grid">
+        <!-- Stylist 1 -->
+        <article class="stylist-card reveal">
+          <div class="stylist-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1534308143481-c55f00be8bd7?w=600&q=80&auto=format&fit=crop"
+              alt="田中 翔" loading="lazy">
+          </div>
+          <p class="stylist-card__title">Owner Stylist</p>
+          <h3 class="stylist-card__name">田中　翔</h3>
+          <p class="stylist-card__name-en">Sho Tanaka</p>
+          <p class="stylist-card__comment">「髪質を見極めた、あなただけのスタイルを。<br>一生涯のパートナーとして寄り添います。」</p>
+        </article>
+        <!-- Stylist 2 -->
+        <article class="stylist-card reveal reveal-delay-1">
+          <div class="stylist-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80&auto=format&fit=crop"
+              alt="鈴木 あかり" loading="lazy">
+          </div>
+          <p class="stylist-card__title">Top Stylist</p>
+          <h3 class="stylist-card__name">鈴木　あかり</h3>
+          <p class="stylist-card__name-en">Akari Suzuki</p>
+          <p class="stylist-card__comment">「トレンドと似合わせの両立を。<br>あなたの毎日がもっと輝くスタイルに。」</p>
+        </article>
+        <!-- Stylist 3 -->
+        <article class="stylist-card reveal reveal-delay-2">
+          <div class="stylist-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=600&q=80&auto=format&fit=crop"
+              alt="佐々木 遥" loading="lazy">
+          </div>
+          <p class="stylist-card__title">Colorist</p>
+          <h3 class="stylist-card__name">佐々木　遥</h3>
+          <p class="stylist-card__name-en">Haruka Sasaki</p>
+          <p class="stylist-card__comment">「透明感のあるカラーが得意です。<br>光の当たり方まで計算したカラーを。」</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ NEWS -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">News &amp; Information</span>
+        <h2 class="section-title">お知らせ</h2>
+        <div class="divider"></div>
+      </div>
+      <ul class="news-list">
+        <li class="news-item reveal">
+          <time class="news-item__date" datetime="2026-11-15">2026.11.15</time>
+          <span class="news-item__cat">新着情報</span>
+          <span class="news-item__title">冬の髪質改善キャンペーン、11月よりスタートいたします。</span>
+        </li>
+        <li class="news-item reveal reveal-delay-1">
+          <time class="news-item__date" datetime="2026-11-01">2026.11.01</time>
+          <span class="news-item__cat">お知らせ</span>
+          <span class="news-item__title">年末年始の営業について：12月29日〜1月3日は休業とさせていただきます。</span>
+        </li>
+        <li class="news-item reveal reveal-delay-2">
+          <time class="news-item__date" datetime="2026-10-20">2026.10.20</time>
+          <span class="news-item__cat">ブログ</span>
+          <span class="news-item__title">秋冬トレンドカラー特集｜透明感を引き立てるアッシュブラウンのご提案。</span>
+        </li>
+      </ul>
+      <div class="news-more reveal">
+        <a href="#" class="btn btn--dark">ニュース一覧を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CTA BANNER -->
+  <section class="cta-banner" id="reserve">
+    <div class="container">
+      <span class="cta-banner__en reveal">RESERVATION</span>
+      <h2 class="cta-banner__title reveal">ご予約・お問い合わせ</h2>
+      <p class="cta-banner__sub reveal">完全予約制 — ゆとりある空間でお迎えいたします</p>
+      <div class="reveal">
+        <a href="tel:03-XXXX-XXXX" class="btn" style="color:#fff;border-color:rgba(255,255,255,.4);margin-right:20px;">
+          📞 03-XXXX-XXXX
+        </a>
+        <a href="#" class="btn btn--fill" style="background:var(--gold);border-color:var(--gold);">
+          オンライン予約
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <div class="footer-logo__en">HAIR SALON RICHE</div>
+          <div class="footer-logo__ja">ヘアサロン　リッシュ</div>
+          <p>東京都渋谷区神宮前4-XX-XX 2F<br>表参道駅A2出口 徒歩3分<br>Tel: 03-XXXX-XXXX</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu &amp; Price</a></li>
+            <li><a href="salon.html">Salon Info</a></li>
+            <li><a href="#reserve">Reservation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li>平日 10:00 — 20:00</li>
+            <li>土日祝 9:00 — 19:00</li>
+            <li>定休日：毎週火曜日</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Hair Salon RICHE. All rights reserved.</span>
+        <span>Omotesando, Tokyo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Hero parallax & image load
+    const heroBg = document.getElementById('heroBg');
+    if (heroBg) {
+      const img = new Image();
+      img.src = heroBg.style.backgroundImage?.replace(/url\(['"]?(.*?)['"]?\)/, '$1') ||
+        'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1800&q=80&auto=format&fit=crop';
+      img.onload = () => heroBg.classList.add('loaded');
+      heroBg.classList.add('loaded');
+
+      window.addEventListener('scroll', () => {
+        heroBg.style.transform = `scale(1) translateY(${window.scrollY * 0.25}px)`;
+      }, { passive: true });
+    }
+  </script>
+</body>
+
+</html>

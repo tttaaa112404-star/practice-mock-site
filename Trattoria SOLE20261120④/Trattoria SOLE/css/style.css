@@ -1,0 +1,2331 @@
+/* ==========================================================================
+   Trattoria SOLE - Custom Stylesheet
+   Color Palette:
+   - Wine Red: #722F37
+   - Beige: #F5E6D3
+   - Gold: #C9A96E
+   - Dark Brown: #3E2723
+   ========================================================================== */
+
+:root {
+  --color-wine: #722F37;
+  --color-wine-dark: #4e1d23;
+  --color-wine-light: #8f3d47;
+  --color-beige: #F5E6D3;
+  --color-beige-light: #FAF4EB;
+  --color-beige-pale: #FDFBF8;
+  --color-gold: #C9A96E;
+  --color-gold-light: #DFCA98;
+  --color-gold-dark: #A6864C;
+  --color-brown: #3E2723;
+  --color-brown-dark: #261715;
+  --color-brown-light: #5A3E38;
+  --color-text-main: #2C1F1D;
+  --color-text-sub: #685752;
+  --color-text-muted: #8E7B74;
+  --color-white: #FFFFFF;
+  --color-border: rgba(201, 169, 110, 0.28);
+  --color-border-subtle: rgba(62, 39, 35, 0.12);
+
+  --font-jp: 'Noto Serif JP', "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-it: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --box-shadow-soft: 0 12px 36px rgba(62, 39, 35, 0.08);
+  --box-shadow-hover: 0 20px 48px rgba(114, 47, 55, 0.16);
+  --box-shadow-deep: 0 24px 60px rgba(38, 23, 21, 0.32);
+}
+
+/* Base & Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-jp);
+  background-color: var(--color-beige-pale);
+  color: var(--color-text-main);
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-wine);
+  color: var(--color-beige-light);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Typography Utility */
+.font-it {
+  font-family: var(--font-it);
+}
+
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+/* Fixed Global Elements: Header & Floating Reservation CTA */
+.header-wrapper {
+  position: relative;
+  width: 100%;
+  z-index: 1000;
+  background-color: #271614;
+  background: linear-gradient(180deg, rgba(38,23,21,0.96) 0%, rgba(45,26,24,0.92) 100%);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.header-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 22px 30px 14px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.brand-logo {
+  text-align: center;
+  display: inline-block;
+}
+
+.brand-emblem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.brand-emblem svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--color-gold);
+  filter: drop-shadow(0 0 6px rgba(201, 169, 110, 0.4));
+}
+
+.brand-title {
+  font-family: var(--font-it);
+  font-size: 2.1rem;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  color: var(--color-beige-light);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  color: var(--color-gold);
+  display: block;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* Top Right Fixed Reservation CTA on Header (Desktop) */
+.header-cta-slot {
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.btn-header-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--color-wine) 0%, var(--color-wine-dark) 100%);
+  color: var(--color-beige-light);
+  border: 1px solid var(--color-gold);
+  padding: 10px 22px;
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  border-radius: 2px;
+  box-shadow: 0 4px 15px rgba(114, 47, 55, 0.4);
+  transition: var(--transition-smooth);
+}
+
+.btn-header-reserve:hover {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  color: var(--color-brown-dark);
+  border-color: var(--color-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 169, 110, 0.45);
+}
+
+.btn-header-reserve svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Bottom Navigation of Header */
+.header-nav {
+  border-top: 1px solid rgba(201, 169, 110, 0.18);
+  padding: 12px 20px;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+}
+
+.nav-item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-beige);
+  padding: 4px 8px;
+  position: relative;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  transition: var(--transition-smooth);
+}
+
+.nav-item a .en {
+  font-family: var(--font-it);
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  color: var(--color-beige-light);
+  transition: var(--transition-smooth);
+}
+
+.nav-item a .jp {
+  font-size: 0.7rem;
+  color: var(--color-gold);
+  opacity: 0.85;
+  margin-top: 2px;
+  letter-spacing: 0.15em;
+}
+
+.nav-item a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0%;
+  height: 2px;
+  background: var(--color-gold);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+}
+
+.nav-item a:hover::after,
+.nav-item.active a::after {
+  width: 80%;
+}
+
+.nav-item a:hover .en,
+.nav-item.active a .en {
+  color: var(--color-gold-light);
+}
+
+/* Mobile Nav Toggle */
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1010;
+}
+
+.hamburger-line {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background-color: var(--color-beige-light);
+  margin: 6px 0;
+  transition: var(--transition-smooth);
+}
+
+/* Permanent Floating Quick Reserve Bar / Button (常に見える位置に固定) */
+.floating-reserve-bar {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(38, 23, 21, 0.95);
+  padding: 8px 10px 8px 18px;
+  border-radius: 40px;
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  animation: floatPulse 3s ease-in-out infinite;
+  transition: var(--transition-smooth);
+}
+
+.floating-reserve-bar:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 38px rgba(114, 47, 55, 0.6);
+  border-color: var(--color-gold-light);
+}
+
+.floating-reserve-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.floating-reserve-label {
+  font-family: var(--font-it);
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.floating-reserve-sub {
+  font-size: 0.68rem;
+  color: var(--color-beige);
+  letter-spacing: 0.1em;
+  margin-top: 3px;
+}
+
+.btn-floating-action {
+  background: linear-gradient(135deg, var(--color-wine) 0%, #521d23 100%);
+  color: var(--color-beige-light);
+  border: 1px solid rgba(201, 169, 110, 0.6);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.btn-floating-action:hover {
+  background: var(--color-gold);
+  color: var(--color-brown-dark);
+}
+
+.btn-floating-action svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+@keyframes floatPulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+  50% { box-shadow: 0 10px 36px rgba(114, 47, 55, 0.55); }
+}
+
+/* Global Section Styling */
+section {
+  position: relative;
+  width: 100%;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-narrow {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-wide {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section Header Typography */
+.section-title-wrap {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.section-en-title {
+  font-family: var(--font-it);
+  font-size: 2.8rem;
+  letter-spacing: 0.16em;
+  color: var(--color-wine);
+  font-weight: 500;
+  text-transform: uppercase;
+  display: block;
+  line-height: 1.1;
+}
+
+.section-jp-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  color: var(--color-gold-dark);
+  margin-top: 10px;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.section-jp-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.section-lead-text {
+  max-width: 680px;
+  margin: 20px auto 0;
+  color: var(--color-text-sub);
+  font-size: 0.95rem;
+  line-height: 2;
+}
+
+/* Hero Section (全画面料理写真、キャッチコピー) */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 110px);
+  min-height: 600px;
+  max-height: 940px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-brown-dark);
+}
+
+.hero-bg-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.72) contrast(1.08);
+  transform: scale(1.04);
+  animation: heroZoom 18s ease-out forwards;
+}
+
+@keyframes heroZoom {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(38,23,21,0.25) 0%, rgba(38,23,21,0.72) 100%),
+              linear-gradient(180deg, rgba(38,23,21,0.4) 0%, transparent 40%, rgba(38,23,21,0.65) 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: var(--color-white);
+  padding: 0 20px;
+  max-width: 900px;
+}
+
+.hero-subtag {
+  display: inline-block;
+  font-family: var(--font-it);
+  font-size: 1.35rem;
+  letter-spacing: 0.28em;
+  color: var(--color-gold);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.hero-main-copy {
+  font-size: 2.8rem;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  margin-bottom: 30px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+}
+
+.hero-sub-copy {
+  font-size: 1.05rem;
+  line-height: 2.1;
+  letter-spacing: 0.12em;
+  color: var(--color-beige);
+  margin-bottom: 40px;
+  font-weight: 300;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Primary & Outline Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--color-wine) 0%, var(--color-wine-dark) 100%);
+  color: var(--color-beige-light);
+  border: 1px solid var(--color-gold);
+  padding: 16px 38px;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(114, 47, 55, 0.4);
+  transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  color: var(--color-brown-dark);
+  border-color: var(--color-gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(201, 169, 110, 0.45);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(38, 23, 21, 0.5);
+  color: var(--color-beige-light);
+  border: 1px solid rgba(201, 169, 110, 0.7);
+  padding: 16px 36px;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  backdrop-filter: blur(5px);
+  transition: var(--transition-smooth);
+}
+
+.btn-outline:hover {
+  background: rgba(201, 169, 110, 0.2);
+  border-color: var(--color-gold-light);
+  color: var(--color-white);
+  transform: translateY(-3px);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gold);
+  font-family: var(--font-it);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, var(--color-gold) 0%, transparent 100%);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Page Banner / Header (Inner Pages: Menu, Wine, Reservation) */
+.page-banner {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-brown-dark);
+}
+
+.page-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65) contrast(1.1);
+}
+
+.page-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(38,23,21,0.4) 0%, rgba(38,23,21,0.85) 100%);
+}
+
+.page-banner-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--color-beige-light);
+  padding: 0 20px;
+}
+
+.page-banner-title {
+  font-family: var(--font-it);
+  font-size: 3.5rem;
+  letter-spacing: 0.2em;
+  color: var(--color-white);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.page-banner-sub {
+  font-size: 0.95rem;
+  letter-spacing: 0.28em;
+  color: var(--color-gold);
+}
+
+/* Full-Bleed Photo Showcase (料理写真を大きく見せる 全幅・インパクト重視) */
+.fullwidth-showcase {
+  width: 100%;
+  padding: 100px 0;
+  background-color: var(--color-brown-dark);
+  color: var(--color-beige-light);
+  overflow: hidden;
+}
+
+.showcase-grid-bleed {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  width: 100%;
+}
+
+.showcase-image-box {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.showcase-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.showcase-image-box:hover img {
+  transform: scale(1.04);
+}
+
+.showcase-text-box {
+  padding: 60px 80px;
+  background: radial-gradient(circle at left, rgba(114,47,55,0.2) 0%, transparent 80%);
+}
+
+.showcase-badge {
+  display: inline-block;
+  font-family: var(--font-it);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: var(--color-gold);
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 4px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.showcase-title {
+  font-size: 2.1rem;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  color: var(--color-white);
+  margin-bottom: 22px;
+}
+
+.showcase-desc {
+  font-size: 0.95rem;
+  line-height: 2.1;
+  color: var(--color-beige);
+  margin-bottom: 30px;
+}
+
+/* Story / Chef Section (松本シェフの写真とストーリー、イタリア修行時代のエピソード) */
+.story-section {
+  padding: 120px 0;
+  background-color: var(--color-beige-pale);
+  position: relative;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.story-visual {
+  position: relative;
+}
+
+.story-photo-main {
+  width: 100%;
+  height: 580px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: var(--box-shadow-soft);
+  position: relative;
+  z-index: 2;
+}
+
+.story-visual-frame {
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  border: 2px solid var(--color-gold);
+  z-index: 1;
+}
+
+.story-experience-badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  z-index: 3;
+  background: var(--color-wine);
+  color: var(--color-beige-light);
+  padding: 24px 28px;
+  box-shadow: var(--box-shadow-hover);
+  text-align: center;
+  border: 1px solid var(--color-gold);
+}
+
+.badge-number {
+  font-family: var(--font-it);
+  font-size: 2.6rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--color-gold-light);
+}
+
+.badge-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  margin-top: 4px;
+  display: block;
+}
+
+.story-content {
+  padding-left: 20px;
+}
+
+.story-catch {
+  font-size: 1.85rem;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  color: var(--color-brown);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.story-body {
+  font-size: 0.95rem;
+  line-height: 2.2;
+  color: var(--color-text-sub);
+  margin-bottom: 24px;
+}
+
+.chef-signature-box {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chef-info-name {
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+.chef-info-title {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.chef-signature {
+  font-family: var(--font-it);
+  font-size: 2.2rem;
+  font-style: italic;
+  color: var(--color-gold-dark);
+}
+
+/* Seasonal Specials Section (3品程度、写真と説明) */
+.seasonal-section {
+  padding: 120px 0;
+  background-color: #F6EFE6;
+  position: relative;
+}
+
+.seasonal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+.seasonal-card {
+  background: var(--color-white);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: var(--box-shadow-soft);
+  transition: var(--transition-smooth);
+  border: 1px solid rgba(201, 169, 110, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.seasonal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--box-shadow-hover);
+}
+
+.seasonal-card-img-wrap {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+}
+
+.seasonal-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.seasonal-card:hover .seasonal-card-img-wrap img {
+  transform: scale(1.08);
+}
+
+.seasonal-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--color-wine);
+  color: var(--color-beige-light);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  padding: 6px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--color-gold);
+}
+
+.seasonal-card-body {
+  padding: 30px 26px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.seasonal-it-name {
+  font-family: var(--font-it);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+.seasonal-jp-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  color: var(--color-brown);
+  font-weight: 600;
+  margin: 6px 0 12px;
+}
+
+.seasonal-desc {
+  font-size: 0.88rem;
+  line-height: 1.95;
+  color: var(--color-text-sub);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.seasonal-price {
+  font-family: var(--font-it);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  text-align: right;
+  border-top: 1px dashed var(--color-border);
+  padding-top: 14px;
+}
+
+/* Course Preview Section (ランチ ¥3,800〜 / ディナー ¥8,500〜 / 記念日 ¥12,000〜) */
+.course-preview-section {
+  padding: 120px 0;
+  background: linear-gradient(180deg, var(--color-brown-dark) 0%, #1d1210 100%);
+  color: var(--color-beige-light);
+  position: relative;
+}
+
+.course-preview-section .section-en-title {
+  color: var(--color-gold-light);
+}
+
+.course-preview-section .section-jp-title {
+  color: var(--color-beige);
+}
+
+.course-preview-section .section-lead-text {
+  color: var(--color-beige);
+}
+
+.course-cards-wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.course-preview-card {
+  background: rgba(45, 27, 24, 0.7);
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  padding: 44px 32px 38px;
+  text-align: center;
+  position: relative;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.course-preview-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold);
+  background: rgba(62, 39, 35, 0.9);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.course-featured-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  color: var(--color-brown-dark);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  padding: 4px 18px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.course-card-type {
+  font-family: var(--font-it);
+  font-size: 1.1rem;
+  letter-spacing: 0.22em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.course-card-title {
+  font-size: 1.4rem;
+  letter-spacing: 0.14em;
+  color: var(--color-white);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.course-card-price {
+  font-family: var(--font-it);
+  font-size: 2.3rem;
+  font-weight: 600;
+  color: var(--color-gold-light);
+  margin-bottom: 24px;
+  line-height: 1;
+}
+
+.course-card-price span {
+  font-size: 0.95rem;
+  font-family: var(--font-jp);
+  color: var(--color-beige);
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+.course-card-list {
+  text-align: left;
+  border-top: 1px solid rgba(201, 169, 110, 0.2);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  padding: 22px 0;
+  margin-bottom: 28px;
+  flex-grow: 1;
+}
+
+.course-card-list li {
+  font-size: 0.88rem;
+  color: var(--color-beige);
+  padding: 6px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.course-card-list li::before {
+  content: '◆';
+  color: var(--color-gold);
+  font-size: 0.6rem;
+}
+
+/* Reviews / Testimonials Section (お客様の声 3件) */
+.reviews-section {
+  padding: 120px 0;
+  background-color: var(--color-beige-pale);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.review-card {
+  background: var(--color-white);
+  padding: 38px 30px;
+  border-radius: 2px;
+  box-shadow: var(--box-shadow-soft);
+  border-top: 3px solid var(--color-wine);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-stars {
+  color: var(--color-gold);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.review-title {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-brown);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.review-text {
+  font-size: 0.9rem;
+  line-height: 2;
+  color: var(--color-text-sub);
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.review-author-meta {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.review-scene-tag {
+  background: var(--color-beige-light);
+  color: var(--color-wine);
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  border: 1px solid rgba(114, 47, 55, 0.2);
+}
+
+/* Instagram / Gallery Area (プレースホルダー & グリッド) */
+.insta-section {
+  padding: 100px 0;
+  background-color: #F8F2EA;
+  text-align: center;
+}
+
+.insta-account-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-it);
+  font-size: 1.25rem;
+  color: var(--color-wine);
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.insta-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  background-color: var(--color-brown);
+}
+
+.insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.insta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(114, 47, 55, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.insta-item:hover .insta-overlay {
+  opacity: 1;
+}
+
+.insta-item:hover img {
+  transform: scale(1.1);
+}
+
+.insta-overlay svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--color-beige-light);
+}
+
+/* MENU PAGE STYLES (料理写真を大きく見せる・イタリア語+日本語) */
+.menu-category-section {
+  padding: 100px 0;
+}
+
+.menu-category-section:nth-child(even) {
+  background-color: #F7EFE6;
+}
+
+/* Big Hero Banner per Category (全幅写真の導入) */
+.category-hero-banner {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+
+.category-hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(38,23,21,0.2) 0%, rgba(38,23,21,0.7) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px 60px;
+}
+
+.category-hero-en {
+  font-family: var(--font-it);
+  font-size: 3rem;
+  letter-spacing: 0.18em;
+  color: var(--color-white);
+  line-height: 1;
+}
+
+.category-hero-jp {
+  font-size: 1.1rem;
+  color: var(--color-gold);
+  letter-spacing: 0.22em;
+  margin-top: 8px;
+}
+
+/* Editorial Style Menu List (品のあるメニュー表) */
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px 70px;
+}
+
+.menu-item-row {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px dashed var(--color-border);
+  padding-bottom: 24px;
+}
+
+.menu-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.menu-item-it {
+  font-family: var(--font-it);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+.menu-item-price {
+  font-family: var(--font-it);
+  font-size: 1.45rem;
+  color: var(--color-brown);
+  font-weight: 600;
+  margin-left: 16px;
+  white-space: nowrap;
+}
+
+.menu-item-jp {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  margin-bottom: 8px;
+}
+
+.menu-item-description {
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--color-text-sub);
+}
+
+/* Full Width Featured Dish Highlight */
+.featured-dish-spotlight {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background-color: var(--color-brown-dark);
+  color: var(--color-beige-light);
+  margin: 60px 0;
+  overflow: hidden;
+  box-shadow: var(--box-shadow-soft);
+}
+
+.featured-dish-spotlight.reverse {
+  grid-template-columns: 1fr 1.2fr;
+}
+
+.featured-dish-img {
+  height: 480px;
+  overflow: hidden;
+}
+
+.featured-dish-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.featured-dish-spotlight:hover .featured-dish-img img {
+  transform: scale(1.05);
+}
+
+.featured-dish-info {
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-badge {
+  font-family: var(--font-it);
+  color: var(--color-gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.featured-dish-it {
+  font-family: var(--font-it);
+  font-size: 1.8rem;
+  color: var(--color-gold-light);
+  line-height: 1.2;
+}
+
+.featured-dish-jp {
+  font-size: 1.35rem;
+  color: var(--color-white);
+  margin: 10px 0 20px;
+  font-weight: 500;
+}
+
+.featured-dish-text {
+  font-size: 0.92rem;
+  line-height: 2;
+  color: var(--color-beige);
+  margin-bottom: 24px;
+}
+
+.featured-dish-price-tag {
+  font-family: var(--font-it);
+  font-size: 1.8rem;
+  color: var(--color-gold);
+}
+
+/* Course Detail Cards in Menu Page */
+.menu-courses-section {
+  padding: 100px 0 120px;
+  background-color: var(--color-beige-pale);
+}
+
+.courses-full-list {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.course-full-card {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  background: var(--color-white);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  box-shadow: var(--box-shadow-soft);
+  overflow: hidden;
+}
+
+.course-full-card-media {
+  height: 100%;
+  min-height: 380px;
+  position: relative;
+}
+
+.course-full-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.course-full-card-body {
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.course-full-tag {
+  font-family: var(--font-it);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-dark);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.course-full-title-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.course-full-title {
+  font-size: 1.6rem;
+  color: var(--color-brown);
+  font-weight: 600;
+}
+
+.course-full-price {
+  font-family: var(--font-it);
+  font-size: 2rem;
+  color: var(--color-wine);
+  font-weight: 700;
+}
+
+.course-full-price span {
+  font-size: 0.9rem;
+  font-family: var(--font-jp);
+  color: var(--color-text-sub);
+}
+
+.course-full-desc {
+  font-size: 0.92rem;
+  line-height: 1.95;
+  color: var(--color-text-sub);
+  margin-bottom: 24px;
+}
+
+.course-full-menu-breakdown {
+  background: var(--color-beige-light);
+  padding: 20px 24px;
+  border-left: 3px solid var(--color-wine);
+}
+
+.course-full-menu-breakdown h5 {
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--color-wine);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.course-full-menu-breakdown ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+
+.course-full-menu-breakdown li {
+  font-size: 0.88rem;
+  color: var(--color-brown);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.course-full-menu-breakdown li::before {
+  content: '・';
+  color: var(--color-gold);
+  font-weight: bold;
+}
+
+/* WINE PAGE STYLES */
+.sommelier-section {
+  padding: 100px 0;
+  background-color: var(--color-beige-pale);
+}
+
+.sommelier-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+  background: var(--color-white);
+  padding: 50px;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  box-shadow: var(--box-shadow-soft);
+}
+
+.sommelier-photo-frame {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  box-shadow: var(--box-shadow-soft);
+}
+
+.sommelier-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sommelier-tag {
+  font-family: var(--font-it);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-dark);
+  text-transform: uppercase;
+}
+
+.sommelier-name-jp {
+  font-size: 1.8rem;
+  color: var(--color-wine);
+  margin: 6px 0 4px;
+  font-weight: 600;
+}
+
+.sommelier-name-it {
+  font-family: var(--font-it);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+.sommelier-comment-quote {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--color-brown);
+  font-weight: 500;
+  padding: 16px 20px;
+  border-left: 3px solid var(--color-gold);
+  background: var(--color-beige-light);
+  margin-bottom: 22px;
+}
+
+.sommelier-bio {
+  font-size: 0.92rem;
+  line-height: 2.1;
+  color: var(--color-text-sub);
+}
+
+/* Wine List Section */
+.wine-list-section {
+  padding: 100px 0;
+  background-color: #F8F2EB;
+}
+
+.wine-category-block {
+  margin-bottom: 70px;
+}
+
+.wine-category-block:last-child {
+  margin-bottom: 0;
+}
+
+.wine-category-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid var(--color-wine);
+  padding-bottom: 12px;
+  margin-bottom: 30px;
+}
+
+.wine-category-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--color-wine);
+}
+
+.wine-category-title {
+  font-family: var(--font-it);
+  font-size: 2.2rem;
+  letter-spacing: 0.14em;
+  color: var(--color-brown);
+  font-weight: 600;
+}
+
+.wine-category-badge {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--color-gold-dark);
+  margin-left: auto;
+}
+
+.wine-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-white);
+  box-shadow: var(--box-shadow-soft);
+}
+
+.wine-item-tr {
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  transition: var(--transition-smooth);
+}
+
+.wine-item-tr:hover {
+  background-color: var(--color-beige-light);
+}
+
+.wine-td-info {
+  padding: 24px 30px;
+  width: 65%;
+}
+
+.wine-name-it {
+  font-family: var(--font-it);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+.wine-name-jp {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--color-brown-dark);
+  margin: 4px 0 8px;
+  font-weight: 500;
+}
+
+.wine-meta-tags {
+  display: flex;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--color-text-sub);
+  margin-bottom: 6px;
+}
+
+.wine-tag-item {
+  background: #EFE6DA;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.wine-taste-note {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.wine-td-price {
+  padding: 24px 30px;
+  text-align: right;
+  width: 35%;
+  vertical-align: middle;
+}
+
+.wine-price-glass, .wine-price-bottle {
+  font-family: var(--font-it);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-brown);
+}
+
+.wine-price-label {
+  font-size: 0.75rem;
+  font-family: var(--font-jp);
+  color: var(--color-text-muted);
+  margin-right: 6px;
+}
+
+.wine-price-divider {
+  margin: 0 10px;
+  color: var(--color-gold);
+}
+
+/* Pairing Showcase Section (3セットの料理×ワイン提案) */
+.pairing-section {
+  padding: 110px 0;
+  background-color: var(--color-brown-dark);
+  color: var(--color-beige-light);
+}
+
+.pairing-section .section-en-title {
+  color: var(--color-gold-light);
+}
+
+.pairing-section .section-jp-title {
+  color: var(--color-beige);
+}
+
+.pairing-section .section-lead-text {
+  color: var(--color-beige);
+}
+
+.pairing-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.pairing-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background: rgba(45, 27, 24, 0.8);
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.pairing-media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  min-height: 320px;
+}
+
+.pairing-media-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pairing-content {
+  padding: 40px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pairing-number {
+  font-family: var(--font-it);
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.pairing-combo-title {
+  font-size: 1.45rem;
+  color: var(--color-white);
+  margin: 6px 0 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.pairing-combo-pair {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(114, 47, 55, 0.35);
+  border-left: 3px solid var(--color-gold);
+  padding: 12px 18px;
+  margin-bottom: 18px;
+}
+
+.pairing-dish-name, .pairing-wine-name {
+  font-size: 0.9rem;
+  color: var(--color-beige-light);
+}
+
+.pairing-cross-icon {
+  color: var(--color-gold);
+  font-family: var(--font-it);
+  font-size: 1.2rem;
+}
+
+.pairing-note {
+  font-size: 0.9rem;
+  line-height: 2;
+  color: var(--color-beige);
+}
+
+/* RESERVATION PAGE STYLES */
+.reservation-layout-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  padding: 80px 0 120px;
+}
+
+.reservation-form-box {
+  background: var(--color-white);
+  padding: 50px 44px;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  box-shadow: var(--box-shadow-soft);
+  border-top: 4px solid var(--color-wine);
+}
+
+.form-group {
+  margin-bottom: 26px;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--color-brown);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.badge-required {
+  background-color: var(--color-wine);
+  color: var(--color-beige-light);
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  font-weight: normal;
+}
+
+.badge-optional {
+  background-color: #A39690;
+  color: var(--color-white);
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  font-weight: normal;
+}
+
+.form-control {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: var(--color-beige-pale);
+  border: 1px solid rgba(62, 39, 35, 0.2);
+  border-radius: 2px;
+  color: var(--color-text-main);
+  transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-wine);
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 3px rgba(114, 47, 55, 0.15);
+}
+
+.form-control.is-invalid {
+  border-color: #C0392B;
+  background-color: #FDF4F4;
+}
+
+.form-error-msg {
+  color: #C0392B;
+  font-size: 0.78rem;
+  margin-top: 6px;
+  display: none;
+}
+
+.form-error-msg.visible {
+  display: block;
+}
+
+.form-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+/* Reservation Info Sidebar */
+.reservation-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.info-card {
+  background: var(--color-white);
+  padding: 36px 32px;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  box-shadow: var(--box-shadow-soft);
+}
+
+.info-card-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  color: var(--color-wine);
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-card-title svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--color-gold);
+}
+
+.tel-reserve-lead {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--color-text-sub);
+  margin-bottom: 14px;
+}
+
+.tel-number-display {
+  font-family: var(--font-it);
+  font-size: 2.1rem;
+  color: var(--color-wine);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.tel-hours {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.policy-list {
+  font-size: 0.85rem;
+  line-height: 2;
+  color: var(--color-text-sub);
+}
+
+.policy-list li {
+  margin-bottom: 10px;
+  padding-left: 18px;
+  position: relative;
+}
+
+.policy-list li::before {
+  content: '・';
+  position: absolute;
+  left: 0;
+  color: var(--color-wine);
+  font-weight: bold;
+}
+
+.store-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.store-detail-table th {
+  text-align: left;
+  padding: 10px 0;
+  color: var(--color-brown);
+  width: 90px;
+  vertical-align: top;
+  font-weight: 600;
+}
+
+.store-detail-table td {
+  padding: 10px 0;
+  color: var(--color-text-sub);
+  line-height: 1.7;
+}
+
+.map-embed-placeholder {
+  width: 100%;
+  height: 240px;
+  background-color: #E7DFD5;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+  border: 1px solid var(--color-border);
+}
+
+.map-embed-placeholder iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Reservation Confirmation Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(38, 23, 21, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  background: var(--color-white);
+  max-width: 580px;
+  width: 100%;
+  padding: 44px 38px;
+  border: 1px solid var(--color-gold);
+  box-shadow: var(--box-shadow-deep);
+  position: relative;
+  transform: translateY(20px);
+  transition: var(--transition-smooth);
+}
+
+.modal-overlay.active .modal-dialog {
+  transform: translateY(0);
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.modal-title-it {
+  font-family: var(--font-it);
+  font-size: 1.8rem;
+  color: var(--color-wine);
+  letter-spacing: 0.1em;
+}
+
+.modal-title-jp {
+  font-size: 1.05rem;
+  color: var(--color-brown);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.modal-summary-list {
+  background: var(--color-beige-light);
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  margin-bottom: 28px;
+  font-size: 0.9rem;
+}
+
+.modal-summary-row {
+  display: flex;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(62, 39, 35, 0.15);
+}
+
+.modal-summary-row:last-child {
+  border-bottom: none;
+}
+
+.modal-summary-label {
+  width: 120px;
+  color: var(--color-brown);
+  font-weight: 600;
+}
+
+.modal-summary-val {
+  color: var(--color-wine);
+  font-weight: 600;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* Success State Screen inside Modal or Page */
+.modal-success-box {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.modal-success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background: var(--color-wine);
+  color: var(--color-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-success-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+
+/* Global Footer */
+.global-footer {
+  background-color: var(--color-brown-dark);
+  color: var(--color-beige-light);
+  border-top: 1px solid rgba(201, 169, 110, 0.35);
+  padding: 80px 0 30px;
+  position: relative;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-brand-title {
+  font-family: var(--font-it);
+  font-size: 2.2rem;
+  letter-spacing: 0.16em;
+  color: var(--color-white);
+  margin-bottom: 4px;
+}
+
+.footer-brand-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 18px;
+}
+
+.footer-concept-quote {
+  font-size: 0.88rem;
+  line-height: 2;
+  color: var(--color-beige);
+  max-width: 380px;
+  margin-bottom: 24px;
+}
+
+.footer-nav-title {
+  font-family: var(--font-it);
+  font-size: 1.25rem;
+  letter-spacing: 0.16em;
+  color: var(--color-gold);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.footer-nav-list li {
+  margin-bottom: 12px;
+}
+
+.footer-nav-list a {
+  color: var(--color-beige);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-nav-list a:hover {
+  color: var(--color-gold-light);
+  padding-left: 4px;
+}
+
+.footer-info-item {
+  font-size: 0.86rem;
+  line-height: 1.9;
+  color: var(--color-beige);
+  margin-bottom: 16px;
+}
+
+.footer-info-item strong {
+  color: var(--color-gold-light);
+  display: block;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(201, 169, 110, 0.18);
+  padding-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .hero-main-copy {
+    font-size: 2.3rem;
+  }
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .story-photo-main {
+    height: 440px;
+  }
+  .seasonal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .course-cards-wrap {
+    grid-template-columns: 1fr;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .insta-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .showcase-grid-bleed {
+    grid-template-columns: 1fr;
+  }
+  .showcase-text-box {
+    padding: 50px 30px;
+  }
+  .course-full-card {
+    grid-template-columns: 1fr;
+  }
+  .sommelier-card {
+    grid-template-columns: 1fr;
+  }
+  .pairing-card {
+    grid-template-columns: 1fr;
+  }
+  .reservation-layout-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-top {
+    padding: 16px 20px;
+    justify-content: center;
+  }
+  .header-cta-slot {
+    display: none; /* Mobile uses floating permanent bar */
+  }
+  .mobile-nav-toggle {
+    display: block;
+  }
+  .header-nav {
+    display: none;
+    background: var(--color-brown-dark);
+    border-top: 1px solid var(--color-gold);
+    padding: 24px 20px;
+  }
+  .header-nav.is-open {
+    display: block;
+  }
+  .nav-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .nav-item a {
+    align-items: center;
+  }
+
+  .floating-reserve-bar {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-radius: 30px;
+  }
+  .floating-reserve-info {
+    text-align: left;
+  }
+
+  .hero-section {
+    height: 82vh;
+  }
+  .hero-main-copy {
+    font-size: 1.85rem;
+    line-height: 1.5;
+  }
+  .hero-sub-copy {
+    font-size: 0.9rem;
+  }
+  .page-banner {
+    height: 280px;
+  }
+  .page-banner-title {
+    font-size: 2.4rem;
+  }
+  .seasonal-grid {
+    grid-template-columns: 1fr;
+  }
+  .menu-items-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .featured-dish-spotlight,
+  .featured-dish-spotlight.reverse {
+    grid-template-columns: 1fr;
+  }
+  .featured-dish-img {
+    height: 320px;
+  }
+  .course-full-menu-breakdown ul {
+    grid-template-columns: 1fr;
+  }
+  .wine-td-info, .wine-td-price {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+  }
+  .wine-td-price {
+    text-align: left;
+    border-top: 1px dashed rgba(201, 169, 110, 0.2);
+  }
+  .form-row-2col {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}

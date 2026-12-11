@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="株式会社NextBridge（ネクストブリッジ）へのお問い合わせ・資料請求フォーム。プロダクトの製品資料ダウンロード、無料デモ・トライアル予約、採用に関するご相談はこちらから。">
+  <title>お問い合わせ・資料請求 | 株式会社NextBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 共通ヘッダー -->
+  <header class="header" role="banner">
+    <div class="container header-container">
+      <a href="index.html" class="header-logo" aria-label="NextBridge ホーム">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-main">Next<span>Bridge</span></span>
+          <span class="logo-sub">株式会社ネクストブリッジ</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="globalNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="globalNav" class="header-nav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html">トップ</a></li>
+          <li class="nav-item"><a href="service.html">サービス紹介</a></li>
+          <li class="nav-item"><a href="company.html">会社概要</a></li>
+          <li class="nav-item"><a href="recruit.html">採用情報</a></li>
+          <li class="nav-item"><a href="contact.html" class="active">お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a href="contact.html?type=doc" class="btn btn-secondary btn-sm btn-cta-pc">資料請求</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ページヘッダー -->
+    <div class="page-hero" aria-label="お問い合わせヘッダー">
+      <div class="container page-hero-content">
+        <h1 class="page-hero-title">お問い合わせ・資料請求</h1>
+        <p class="page-hero-lead">製品資料の即時ダウンロード、無料デモのご相談、採用へのエントリーなどお気軽にご連絡ください。</p>
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="index.html">トップ</a>
+          <span class="breadcrumb-separator" aria-hidden="true">›</span>
+          <span aria-current="page">お問い合わせ</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         お問い合わせフォームセクション（段落分けと見栄え改善）
+         ================================================================== -->
+    <section class="section" aria-labelledby="form-section-title">
+      <div class="container">
+        <div class="contact-layout">
+
+          <!-- 左側：フォーム本体 -->
+          <div class="form-box fade-in">
+            <h2 id="form-section-title" style="font-size: 1.5rem; font-weight: 800; color: var(--color-primary); margin-bottom: 8px;">
+              入力フォーム
+            </h2>
+            <div style="font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 28px; line-height: 1.7;">
+              <p>必要事項をご入力の上、「送信する」ボタンをクリックしてください。</p>
+              <p>原則1営業日以内に専任担当者よりメールまたはお電話にてご連絡いたします。</p>
+            </div>
+
+            <form id="contactForm" novalidate aria-label="お問い合わせ・資料請求フォーム">
+
+              <!-- 1. お問い合わせ種別 -->
+              <div class="form-group">
+                <label class="form-label">
+                  お問い合わせ種別
+                  <span class="badge-required">必須</span>
+                </label>
+                <div class="form-radio-group">
+                  <label class="radio-item">
+                    <input type="radio" name="contactType" value="document" checked>
+                    <span>サービス資料請求</span>
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="contactType" value="demo">
+                    <span>無料デモ・商談予約</span>
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="contactType" value="recruit">
+                    <span>採用について</span>
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="contactType" value="other">
+                    <span>その他</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 2. 会社名 -->
+              <div class="form-group">
+                <label class="form-label" for="companyName">
+                  会社名
+                  <span class="badge-required">必須</span>
+                </label>
+                <input
+                  type="text"
+                  id="companyName"
+                  name="companyName"
+                  class="form-control"
+                  placeholder="例）株式会社ネクストブリッジ"
+                  required
+                  autocomplete="organization"
+                >
+              </div>
+
+              <!-- 3. 部署名・役職（任意） -->
+              <div class="form-group">
+                <label class="form-label" for="departmentRole">
+                  部署名・役職
+                  <span class="badge-optional">任意</span>
+                </label>
+                <input
+                  type="text"
+                  id="departmentRole"
+                  name="departmentRole"
+                  class="form-control"
+                  placeholder="例）マーケティング部 部長 / 情報システム部門"
+                  autocomplete="organization-title"
+                >
+              </div>
+
+              <!-- 4. お名前 -->
+              <div class="form-group">
+                <label class="form-label" for="userName">
+                  お名前
+                  <span class="badge-required">必須</span>
+                </label>
+                <input
+                  type="text"
+                  id="userName"
+                  name="userName"
+                  class="form-control"
+                  placeholder="例）佐藤 太郎"
+                  required
+                  autocomplete="name"
+                >
+              </div>
+
+              <!-- 5. 法人メールアドレス -->
+              <div class="form-group">
+                <label class="form-label" for="userEmail">
+                  法人メールアドレス
+                  <span class="badge-required">必須</span>
+                </label>
+                <input
+                  type="email"
+                  id="userEmail"
+                  name="userEmail"
+                  class="form-control"
+                  placeholder="例）sato@nextbridge.co.jp"
+                  required
+                  autocomplete="email"
+                >
+              </div>
+
+              <!-- 6. 電話番号（任意） -->
+              <div class="form-group">
+                <label class="form-label" for="userTel">
+                  電話番号
+                  <span class="badge-optional">任意</span>
+                </label>
+                <input
+                  type="tel"
+                  id="userTel"
+                  name="userTel"
+                  class="form-control"
+                  placeholder="例）03-1234-5678"
+                  autocomplete="tel"
+                >
+              </div>
+
+              <!-- 7. お問い合わせ内容 -->
+              <div class="form-group">
+                <label class="form-label" for="userMessage">
+                  お問い合わせ内容
+                  <span class="badge-optional">任意</span>
+                </label>
+                <textarea
+                  id="userMessage"
+                  name="userMessage"
+                  class="form-textarea"
+                  placeholder="ご質問や現在検討されている製品（BridgeCore / BridgeFlow / BridgeInsight）、課題感などがございましたらご自由にご記入ください。"
+                  rows="5"
+                ></textarea>
+              </div>
+
+              <!-- 8. プライバシーポリシー同意チェックボックス -->
+              <div class="form-group" style="margin-bottom: 32px;">
+                <label class="form-check-label">
+                  <input type="checkbox" id="agreePrivacy" name="agreePrivacy" required>
+                  <span>
+                    当社の<a href="#" style="color: var(--color-accent); text-decoration: underline;">プライバシーポリシー（個人情報保護方針）</a>に同意します。
+                    <span class="badge-required" style="margin-left: 4px;">必須</span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- 送信ボタン -->
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                送信する
+              </button>
+
+              <!-- エラーアラート -->
+              <div id="formAlertError" class="form-alert error" role="alert"></div>
+
+              <!-- 完了メッセージ（ダミー挙動） -->
+              <div id="formAlertSuccess" class="form-alert success" role="status">
+                <strong>送信が完了いたしました。</strong><br><br>
+                お問い合わせ・資料請求いただき誠にありがとうございます。<br>
+                ご入力いただいたメールアドレス宛に自動返信メールをお送りいたしました。<br>
+                担当者より1営業日以内に改めてご連絡させていただきます。
+              </div>
+
+            </form>
+          </div>
+
+          <!-- 右側：サポート・連絡先案内 -->
+          <div class="contact-sidebar fade-in delay-1">
+            <h3 class="contact-sidebar-title">お電話・直接のご連絡</h3>
+            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 24px; line-height: 1.7;">
+              お急ぎの場合や直接のご相談は、下記窓口までお気軽にお問い合わせください。
+            </p>
+
+            <div class="contact-channel-list">
+              <div class="contact-channel-item">
+                <div class="channel-icon" aria-hidden="true">📞</div>
+                <div class="channel-info">
+                  <div class="label">お電話でのお問い合わせ</div>
+                  <div class="val">03-0000-0000</div>
+                  <div style="font-size: 0.75rem; color: var(--color-text-light);">受付時間: 平日 9:30〜18:30</div>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="channel-icon" aria-hidden="true">✉️</div>
+                <div class="channel-info">
+                  <div class="label">メールでのお問い合わせ</div>
+                  <div class="val">contact@nextbridge.co.jp</div>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="channel-icon" aria-hidden="true">📍</div>
+                <div class="channel-info">
+                  <div class="label">本社所在地</div>
+                  <div class="val" style="font-size: 0.875rem; font-weight: 500; line-height: 1.6;">
+                    〒106-0032 東京都港区六本木6-10-1<br>
+                    六本木ヒルズ森タワー 24F
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background-color: var(--color-white); padding: 22px; border-radius: var(--radius-md); border: 1px solid var(--color-border); line-height: 1.7;">
+              <h4 style="font-size: 0.9375rem; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">安心のセキュリティ体制</h4>
+              <p style="font-size: 0.8125rem; color: var(--color-text-muted);">
+                送信いただく情報はSSL/TLS暗号化通信により保護され、個人情報保護方針に則り厳重に管理されます。
+              </p>
+              <p style="font-size: 0.8125rem; color: var(--color-text-muted);">
+                営業電話などのしつこい勧誘は一切行いませんのでご安心ください。
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 共通フッター -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a href="index.html" class="header-logo" style="color: #fff;">
+            <div class="logo-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="logo-text-wrap">
+              <span class="logo-main" style="color: #fff;">Next<span style="color: #60A5FA;">Bridge</span></span>
+              <span class="logo-sub" style="color: #94A3B8;">株式会社ネクストブリッジ</span>
+            </div>
+          </a>
+          <p class="footer-brand-p">
+            「データとAIの力で、すべての働く人に余白をつくる」をミッションに掲げ、中小〜エンタープライズ企業向けクラウド基幹・業務自動化システムを開発・提供しています。
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">プロダクト</p>
+          <ul class="footer-nav-list">
+            <li><a href="service.html#bridgecore">BridgeCore（基幹）</a></li>
+            <li><a href="service.html#bridgeflow">BridgeFlow（承認）</a></li>
+            <li><a href="service.html#bridgeinsight">BridgeInsight（BI）</a></li>
+            <li><a href="service.html#flow">導入までの流れ</a></li>
+            <li><a href="service.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">企業情報</p>
+          <ul class="footer-nav-list">
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="company.html#message">代表メッセージ</a></li>
+            <li><a href="company.html#mission">ミッション・バリュー</a></li>
+            <li><a href="company.html#history">沿革</a></li>
+            <li><a href="company.html#access">アクセス</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">採用・サポート</p>
+          <ul class="footer-nav-list">
+            <li><a href="recruit.html">採用情報</a></li>
+            <li><a href="recruit.html#jobs">募集職種一覧</a></li>
+            <li><a href="contact.html">お問い合わせ・資料請求</a></li>
+            <li><a href="contact.html?type=demo">無料デモ予約</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NextBridge Inc. All Rights Reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">情報セキュリティ基本方針</a>
+          <a href="#">利用規約</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

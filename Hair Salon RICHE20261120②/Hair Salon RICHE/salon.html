@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon Info | Hair Salon RICHE</title>
+  <meta name="description" content="Hair Salon RICHEのサロン情報。住所・電話番号・営業時間・アクセス方法をご確認いただけます。">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      height: 400px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 76px;
+    }
+    .page-hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1600&q=80&auto=format&fit=crop')
+                  center/cover no-repeat;
+      filter: brightness(.5);
+    }
+    .page-hero__content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .page-hero__label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .page-hero__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300;
+      letter-spacing: .15em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .page-hero__sub {
+      font-size: 13px;
+      color: rgba(255,255,255,.65);
+      letter-spacing: .15em;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      background: var(--gray);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-md);
+    }
+    .breadcrumb ul {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--gray-dk);
+    }
+    .breadcrumb ul li::after { content: ' /'; margin-left: 8px; }
+    .breadcrumb ul li:last-child::after { content: none; }
+    .breadcrumb ul li:last-child { color: var(--black); }
+    .breadcrumb a:hover { color: var(--gold); }
+
+    /* ===== GALLERY ===== */
+    .gallery-section { padding: 100px 0; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 320px 240px;
+      gap: 12px;
+      margin-top: 56px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item--lg { grid-column: span 7; grid-row: span 1; }
+    .gallery-item--md { grid-column: span 5; grid-row: span 1; }
+    .gallery-item--sm { grid-column: span 4; grid-row: span 1; }
+    .gallery-item--4  { grid-column: span 4; grid-row: 2; }
+    .gallery-item--4b { grid-column: span 4; grid-row: 2; }
+    .gallery-item--4c { grid-column: span 4; grid-row: 2; }
+
+    .gallery-item__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,26,0);
+      transition: background 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-item__overlay {
+      background: rgba(26,26,26,0.25);
+    }
+    .gallery-item__icon {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      color: white;
+      font-size: 32px;
+    }
+    .gallery-item:hover .gallery-item__icon { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item--lg { grid-column: 1 / -1; height: 280px; }
+      .gallery-item--md { grid-column: span 1; height: 200px; }
+      .gallery-item--sm { grid-column: span 1; height: 200px; }
+      .gallery-item--4  { grid-column: span 1; height: 200px; }
+      .gallery-item--4b { grid-column: span 1; height: 200px; }
+      .gallery-item--4c { grid-column: 1 / -1; height: 200px; }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item--md, .gallery-item--sm, .gallery-item--4, .gallery-item--4b { grid-column: 1 / -1; }
+    }
+
+    /* ===== INFO SECTION ===== */
+    .info-section {
+      background: var(--gray);
+      padding: 100px 0;
+    }
+    .info-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* Info table */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .info-table tr {
+      border-bottom: 1px solid var(--gray-md);
+    }
+    .info-table tr:first-child { border-top: 1px solid var(--gray-md); }
+    .info-table th, .info-table td {
+      padding: 20px 8px;
+      text-align: left;
+      font-size: 14px;
+      letter-spacing: .05em;
+      vertical-align: top;
+    }
+    .info-table th {
+      width: 110px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: .15em;
+      color: var(--gold);
+      font-weight: 400;
+      padding-left: 0;
+      white-space: nowrap;
+    }
+    .info-table td {
+      color: #333;
+      line-height: 1.9;
+      padding-right: 0;
+    }
+    .info-table td .sub {
+      display: block;
+      font-size: 12px;
+      color: var(--gray-dk);
+      margin-top: 4px;
+    }
+
+    /* Hours table */
+    .hours-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .hours-day {
+      min-width: 80px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      color: var(--gray-dk);
+    }
+    .hours-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      letter-spacing: .05em;
+      color: var(--black);
+    }
+    .hours-closed {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: 10px;
+      letter-spacing: .15em;
+      padding: 3px 12px;
+    }
+
+    /* ACCESS box */
+    .access-box {
+      background: var(--white);
+      border: 1px solid var(--gray-md);
+      padding: 32px;
+      margin-top: 32px;
+    }
+    .access-box h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .access-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.7;
+    }
+    .access-row-icon {
+      color: var(--gold);
+      font-size: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .info-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* ===== MAP SECTION ===== */
+    .map-section { padding: 0; }
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background: var(--gray-md);
+      overflow: hidden;
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(30%) contrast(1.05);
+    }
+    .map-label {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      background: rgba(26,26,26,0.92);
+      color: var(--white);
+      padding: 20px 28px;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+    .map-label__name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      letter-spacing: .15em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .map-label__addr {
+      font-size: 11px;
+      color: rgba(255,255,255,.7);
+      letter-spacing: .08em;
+    }
+
+    /* ===== SNS / RESERVE CTA ===== */
+    .bottom-cta {
+      background: var(--white);
+      padding: 100px 0;
+      text-align: center;
+    }
+    .bottom-cta p {
+      font-size: 14px;
+      color: var(--gray-dk);
+      letter-spacing: .1em;
+      margin-bottom: 48px;
+    }
+    .cta-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .map-label { top: 16px; left: 16px; padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <a href="index.html" class="site-logo">
+    <span class="site-logo__en">HAIR SALON RICHE</span>
+    <span class="site-logo__ja">ヘアサロン　リッシュ</span>
+  </a>
+  <nav class="site-nav">
+    <ul class="site-nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu &amp; Price</a></li>
+      <li><a href="salon.html">Salon Info</a></li>
+    </ul>
+    <a href="index.html#reserve" class="btn btn--fill nav-reserve">ご予約</a>
+  </nav>
+  <button class="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu &amp; Price</a>
+  <a href="salon.html">Salon Info</a>
+  <a href="index.html#reserve" class="btn btn--fill" style="margin-top:16px;min-width:160px;">ご予約</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="page-hero__content">
+    <span class="page-hero__label">Our Salon</span>
+    <h1 class="page-hero__title">Salon Info</h1>
+    <p class="page-hero__sub">サロン情報・アクセス</p>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>Salon Info</li>
+    </ul>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Gallery</span>
+      <h2 class="section-title">サロンギャラリー</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item gallery-item--lg reveal">
+        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=900&q=80&auto=format&fit=crop" alt="サロン内観 メインスペース" loading="lazy">
+        <div class="gallery-item__overlay"><span class="gallery-item__icon">✦</span></div>
+      </div>
+      <div class="gallery-item gallery-item--md reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700&q=80&auto=format&fit=crop" alt="スタイリングシーン" loading="lazy">
+        <div class="gallery-item__overlay"><span class="gallery-item__icon">✦</span></div>
+      </div>
+      <div class="gallery-item gallery-item--4 reveal">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80&auto=format&fit=crop" alt="シャンプースペース" loading="lazy">
+        <div class="gallery-item__overlay"><span class="gallery-item__icon">✦</span></div>
+      </div>
+      <div class="gallery-item gallery-item--4b reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&auto=format&fit=crop" alt="カットシーン" loading="lazy">
+        <div class="gallery-item__overlay"><span class="gallery-item__icon">✦</span></div>
+      </div>
+      <div class="gallery-item gallery-item--4c reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800&q=80&auto=format&fit=crop" alt="サロン外観" loading="lazy">
+        <div class="gallery-item__overlay"><span class="gallery-item__icon">✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO SECTION -->
+<section class="info-section" id="info">
+  <div class="container">
+    <div class="info-inner">
+      <!-- Left: Info table -->
+      <div class="reveal">
+        <span class="section-label">Salon Information</span>
+        <h2 class="section-title">サロン情報</h2>
+        <div class="divider"></div>
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>Salon</th>
+              <td>Hair Salon RICHE（ヘアサロン リッシュ）</td>
+            </tr>
+            <tr>
+              <th>Address</th>
+              <td>
+                〒150-0001<br>
+                東京都渋谷区神宮前4-XX-XX 2F
+                <span class="sub">表参道駅A2出口 徒歩3分</span>
+              </td>
+            </tr>
+            <tr>
+              <th>Tel</th>
+              <td><a href="tel:03-XXXX-XXXX" style="color:var(--black);">03-XXXX-XXXX</a></td>
+            </tr>
+            <tr>
+              <th>Hours</th>
+              <td>
+                <div class="hours-row">
+                  <span class="hours-day">平日</span>
+                  <span class="hours-time">10:00 — 20:00</span>
+                </div>
+                <div class="hours-row">
+                  <span class="hours-day">土日祝</span>
+                  <span class="hours-time">9:00 — 19:00</span>
+                </div>
+                <div class="hours-row">
+                  <span class="hours-day">火曜日</span>
+                  <span class="hours-closed">定休日</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>Style</th>
+              <td>完全予約制<span class="sub">当日予約はお電話にてご相談ください</span></td>
+            </tr>
+            <tr>
+              <th>Payment</th>
+              <td>現金 / クレジットカード / 電子マネー<span class="sub">Visa, Mastercard, JCB, AMEX, PayPay対応</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right: Access -->
+      <div class="reveal reveal-delay-1">
+        <span class="section-label">Access</span>
+        <h2 class="section-title">アクセス</h2>
+        <div class="divider"></div>
+        <div class="access-box">
+          <h4>🚉 電車でお越しの場合</h4>
+          <div class="access-row">
+            <span class="access-row-icon">◈</span>
+            <div>
+              <strong>東京メトロ 銀座線・千代田線・半蔵門線</strong><br>
+              表参道駅 A2出口より徒歩約3分
+            </div>
+          </div>
+          <div class="access-row">
+            <span class="access-row-icon">◈</span>
+            <div>
+              <strong>東京メトロ 副都心線</strong><br>
+              北参道駅より徒歩約8分
+            </div>
+          </div>
+        </div>
+        <div class="access-box">
+          <h4>🚗 お車でお越しの場合</h4>
+          <div class="access-row">
+            <span class="access-row-icon">◈</span>
+            <div>
+              近隣にコインパーキングがございます（提携駐車場はございません）。<br>
+              公共交通機関のご利用を推奨いたします。
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:36px;text-align:center;">
+          <a href="index.html#reserve" class="btn btn--fill">ご予約はこちら</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section" id="map">
+  <div class="map-wrapper">
+    <div class="map-label">
+      <div class="map-label__name">HAIR SALON RICHE</div>
+      <div class="map-label__addr">東京都渋谷区神宮前4-XX-XX 2F<br>表参道駅A2出口 徒歩3分</div>
+    </div>
+    <!--
+      本番環境では下記 iframe の src を実際の Google Maps 埋め込みURLに置き換えてください。
+      例: https://maps.google.com/maps?q=表参道&output=embed
+    -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.2947923631356!2d139.70982!3d35.665498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188ca3c16e4f29%3A0xb0a09c0b1f3bc11a!2z6KGo5Y-m5pyo6a2a!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Hair Salon RICHE アクセスマップ"
+    ></iframe>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label section-label--center">Reservation</span>
+      <h2 class="section-title section-title--center">ご予約・お問い合わせ</h2>
+      <div class="divider divider--center"></div>
+      <p>お気軽にお電話またはオンラインよりご予約ください。<br>スタッフ一同、心よりお待ちしております。</p>
+      <div class="cta-actions">
+        <a href="tel:03-XXXX-XXXX" class="btn btn--dark">📞 03-XXXX-XXXX</a>
+        <a href="#" class="btn btn--fill">オンライン予約</a>
+        <a href="menu.html" class="btn">メニューを見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="footer-logo__en">HAIR SALON RICHE</div>
+        <div class="footer-logo__ja">ヘアサロン　リッシュ</div>
+        <p>東京都渋谷区神宮前4-XX-XX 2F<br>表参道駅A2出口 徒歩3分<br>Tel: 03-XXXX-XXXX</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu &amp; Price</a></li>
+          <li><a href="salon.html">Salon Info</a></li>
+          <li><a href="index.html#reserve">Reservation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li>平日 10:00 — 20:00</li>
+          <li>土日祝 9:00 — 19:00</li>
+          <li>定休日：毎週火曜日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hair Salon RICHE. All rights reserved.</span>
+      <span>Omotesando, Tokyo</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="株式会社NextBridge（ネクストブリッジ）は、AI・クラウド技術で企業の意思決定と業務自動化を支援するITソリューションカンパニーです。累計導入企業450社突破、継続率99.1%。">
+  <title>株式会社NextBridge（ネクストブリッジ） | 意思決定のスピードを、次の次元へ。</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==================================================================
+       共通ヘッダー
+       ================================================================== -->
+  <header class="header" role="banner">
+    <div class="container header-container">
+      <!-- ロゴ -->
+      <a href="index.html" class="header-logo" aria-label="NextBridge ホーム">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-main">Next<span>Bridge</span></span>
+          <span class="logo-sub">株式会社ネクストブリッジ</span>
+        </div>
+      </a>
+
+      <!-- ハンバーガーボタン（スマホ用） -->
+      <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="globalNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- ナビゲーション（中央配置） -->
+      <nav id="globalNav" class="header-nav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="active">トップ</a></li>
+          <li class="nav-item"><a href="service.html">サービス紹介</a></li>
+          <li class="nav-item"><a href="company.html">会社概要</a></li>
+          <li class="nav-item"><a href="recruit.html">採用情報</a></li>
+          <li class="nav-item"><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+      <!-- ヘッダーCTAボタングループ（右側配置） -->
+      <div class="header-cta">
+        <a href="contact.html?type=doc" class="btn btn-secondary btn-sm btn-cta-pc">資料請求</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================================================================
+         1. ヒーローセクション
+         ================================================================== -->
+    <section class="hero" aria-label="メインビジュアル">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- ヒーロー左：テキスト -->
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              次世代BtoB クラウド＆AI業務支援ソリューション
+            </div>
+            <h1 class="hero-title">
+              意思決定のスピードを、<br>
+              <span class="hero-title-accent">次の次元へ。</span>
+            </h1>
+            <p class="hero-sub">
+              中小〜エンタープライズ企業の業務自動化とデータ活用を支援するクラウドソリューション。<br>
+              蓄積された企業データをAIが統合分析し、業務の余白と圧倒的な成長スピードを創出します。
+            </p>
+            <div class="hero-cta">
+              <a href="service.html" class="btn btn-navy btn-lg">
+                サービス詳細を見る
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="contact.html" class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                無料資料ダウンロード・お問い合わせ
+              </a>
+            </div>
+          </div>
+
+          <!-- ヒーロー右：UIモックアップ -->
+          <div class="hero-visual fade-in">
+            <div class="hero-mockup-card">
+              <div class="mockup-header">
+                <div class="mockup-dots" aria-hidden="true">
+                  <span class="mockup-dot red"></span>
+                  <span class="mockup-dot yellow"></span>
+                  <span class="mockup-dot green"></span>
+                </div>
+                <span class="mockup-title">NextBridge Enterprise v4.2</span>
+              </div>
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80"
+                alt="NextBridge クラウドUIダッシュボード画面イメージ" loading="eager">
+            </div>
+            <!-- 浮動バッジ -->
+            <div class="hero-floating-badge">
+              <div class="floating-icon" aria-hidden="true">⚡</div>
+              <div class="floating-text">
+                <div class="label">月間処理トランザクション</div>
+                <div class="value">2,800万件突破</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         2. 実績・数字で見るNextBridge（信頼感を伝えるため大きく目立たせる）
+         ================================================================== -->
+    <section class="metrics-section" aria-label="数字で見るNextBridgeの実績">
+      <div class="container">
+        <dl class="metrics-grid">
+          <!-- 指標1 -->
+          <div class="metric-item">
+            <dt class="metric-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              累計導入企業数
+            </dt>
+            <dd class="metric-num">
+              <span data-counter="450">0</span><span class="metric-unit">社突破</span>
+            </dd>
+            <dd class="metric-caption">東証プライム・急成長SaaS含む</dd>
+          </div>
+
+          <!-- 指標2 -->
+          <div class="metric-item">
+            <dt class="metric-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              契約継続率
+            </dt>
+            <dd class="metric-num">
+              <span data-counter="99.1" class="accent">0</span><span class="metric-unit accent">%</span>
+            </dd>
+            <dd class="metric-caption">直近3ヶ年平均・業界最高水準</dd>
+          </div>
+
+          <!-- 指標3 -->
+          <div class="metric-item">
+            <dt class="metric-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              平均業務時間削減率
+            </dt>
+            <dd class="metric-num">
+              <span data-counter="42">0</span><span class="metric-unit">%</span>
+            </dd>
+            <dd class="metric-caption">導入後6ヶ月顧客調査結果</dd>
+          </div>
+
+          <!-- 指標4 -->
+          <div class="metric-item">
+            <dt class="metric-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              導入後サポート満足度
+            </dt>
+            <dd class="metric-num">
+              <span data-counter="4.9">0</span><span class="metric-unit"> / 5.0</span>
+            </dd>
+            <dd class="metric-caption">カスタマーサクセス定期調査</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         3. 導入企業ロゴ一覧（ダミー6社分横並び表示）
+         ================================================================== -->
+    <section class="logos-section" aria-label="導入実績企業">
+      <div class="container">
+        <h2 class="logos-title">業種・規模を問わず、多くの先進企業にご導入いただいています</h2>
+        <div class="logos-grid">
+          <div class="logo-item">
+            <span class="logo-icon">🏢</span>
+            <span class="logo-name">三幸ロジスティクス</span>
+            <span class="logo-industry">総合物流・東証上場</span>
+          </div>
+          <div class="logo-item">
+            <span class="logo-icon">🌐</span>
+            <span class="logo-name">メディカルフロンティア</span>
+            <span class="logo-industry">医療機器・バイオ</span>
+          </div>
+          <div class="logo-item">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-name">大和プレシジョン</span>
+            <span class="logo-industry">精密機械製造</span>
+          </div>
+          <div class="logo-item">
+            <span class="logo-icon">📊</span>
+            <span class="logo-name">NextWave Financial</span>
+            <span class="logo-industry">Fintech・証券</span>
+          </div>
+          <div class="logo-item">
+            <span class="logo-icon">🏬</span>
+            <span class="logo-name">アクシアリテール</span>
+            <span class="logo-industry">全国チェーン小売</span>
+          </div>
+          <div class="logo-item">
+            <span class="logo-icon">☁️</span>
+            <span class="logo-name">クラウドネクス</span>
+            <span class="logo-industry">ITサービス・通信</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4. サービス概要（3つのプロダクトをカード形式で表示）
+         ================================================================== -->
+    <section class="section" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Our Products</span>
+          <h2 class="section-title" id="products-title">企業のDXを完結させる3つの基盤</h2>
+          <p class="section-lead">
+            基幹業務から承認フロー、データ分析まで。<br>
+            NextBridgeのプロダクト群が、企業の意思決定を劇的に加速させます。
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <!-- プロダクト1: BridgeCore -->
+          <article class="product-card fade-in">
+            <div class="product-card-media">
+              <span class="product-badge">基幹システム</span>
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80"
+                alt="BridgeCore システムイメージ" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <h3 class="product-title">BridgeCore</h3>
+              <p class="product-catch">AI搭載型の統合業務基幹システム</p>
+              <p class="product-desc">
+                販売・在庫・仕入・会計データをAIが一元管理。<br>
+                分散した社内データをリアルタイム同期し、部門間のサイロ化を解消します。
+              </p>
+              <div class="product-features-list">
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>AIによる需要・在庫適正予測</span>
+                </div>
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>主要会計・ERPとシームレス連携</span>
+                </div>
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>月次決算工数を平均55%圧縮</span>
+                </div>
+              </div>
+              <a href="service.html#bridgecore" class="btn btn-secondary">詳しく見る</a>
+            </div>
+          </article>
+
+          <!-- プロダクト2: BridgeFlow -->
+          <article class="product-card fade-in delay-1">
+            <div class="product-card-media">
+              <span class="product-badge">ワークフロー</span>
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80"
+                alt="BridgeFlow ワークフローイメージ" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <h3 class="product-title">BridgeFlow</h3>
+              <p class="product-catch">承認・申請・契約を完結させるワークフロー基盤</p>
+              <p class="product-desc">
+                複雑な社内稟議から電子契約の締結まで、ブラウザ1つで完結。<br>
+                スマホ対応と柔軟な条件分岐で稟議滞留を解消します。
+              </p>
+              <div class="product-features-list">
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>ノーコードで承認ルートを簡単設計</span>
+                </div>
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>電子署名法・電帳法に完全準拠</span>
+                </div>
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>承認リードタイムを平均70%短縮</span>
+                </div>
+              </div>
+              <a href="service.html#bridgeflow" class="btn btn-secondary">詳しく見る</a>
+            </div>
+          </article>
+
+          <!-- プロダクト3: BridgeInsight -->
+          <article class="product-card fade-in delay-2">
+            <div class="product-card-media">
+              <span class="product-badge">BIダッシュボード</span>
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80"
+                alt="BridgeInsight ダッシュボードイメージ" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <h3 class="product-title">BridgeInsight</h3>
+              <p class="product-catch">経営指標をリアルタイム可視化するBIダッシュボード</p>
+              <p class="product-desc">
+                経営陣から現場マネージャーまで、必要なKPIを直感的なグラフでリアルタイム把握。<br>
+                データドリブンな意思決定を定着させます。
+              </p>
+              <div class="product-features-list">
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>直感的なドラッグ＆ドロップ集計</span>
+                </div>
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>AIによる異常値検知・アラート機能</span>
+                </div>
+                <div class="product-feature-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>レポート作成工数を80%削減</span>
+                </div>
+              </div>
+              <a href="service.html#bridgeinsight" class="btn btn-secondary">詳しく見る</a>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 48px;">
+          <a href="service.html" class="btn btn-navy btn-lg">すべての機能・料金プランを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         5. お客様の声（導入事例3社分 - 段落替えで見やすく改善）
+         ================================================================== -->
+    <section class="section section-bg" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Case Studies</span>
+          <h2 class="section-title" id="cases-title">導入企業の実績と成果</h2>
+          <p class="section-lead">NextBridgeをご導入いただき、業務変革とコスト削減を実現されたお客様の生の声をご紹介します。</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- 事例1 -->
+          <article class="testimonial-card fade-in">
+            <div>
+              <span class="testimonial-tag">総合物流</span>
+              <div class="testimonial-metric-box">
+                <div class="testimonial-metric-val">月間420時間削減</div>
+                <div class="testimonial-metric-label">受発注・請求処理の工数削減実績</div>
+              </div>
+              <div class="testimonial-comment">
+                <p>「全国12拠点での受発注処理が手作業で分散していましたが、BridgeCoreの導入で全データが即座に同期されるようになりました。」</p>
+                <p>「月次締め作業が3営業日短縮され、現場スタッフの残業も激減。経営陣への数値報告もリアルタイムに行える体制が整いました。」</p>
+              </div>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=80"
+                alt="三幸ロジスティクス 佐々木本部長" class="author-photo" loading="lazy">
+              <div class="author-meta">
+                <div class="author-company">三幸ロジスティクス株式会社</div>
+                <div class="author-name">佐々木 裕次 氏</div>
+                <div class="author-title">執行役員 情報システム統括本部長</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 事例2 -->
+          <article class="testimonial-card fade-in delay-1">
+            <div>
+              <span class="testimonial-tag">精密機械製造</span>
+              <div class="testimonial-metric-box">
+                <div class="testimonial-metric-val">承認期間 7日 → 1日へ</div>
+                <div class="testimonial-metric-label">BridgeFlowによる稟議リードタイム短縮</div>
+              </div>
+              <div class="testimonial-comment">
+                <p>「海外工場を含む複雑な多段階承認が紙とメールで滞留していましたが、BridgeFlow導入でスマホ承認が可能になりました。」</p>
+                <p>「意思決定速度が劇的に向上し、商談の機会損失を防げています。導入支援の手厚さにも大変満足しています。」</p>
+              </div>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80"
+                alt="大和プレシジョン 小林室長" class="author-photo" loading="lazy">
+              <div class="author-meta">
+                <div class="author-company">大和プレシジョン株式会社</div>
+                <div class="author-name">小林 恵美 氏</div>
+                <div class="author-title">経営企画室 室長</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 事例3 -->
+          <article class="testimonial-card fade-in delay-2">
+            <div>
+              <span class="testimonial-tag">Fintech・証券</span>
+              <div class="testimonial-metric-box">
+                <div class="testimonial-metric-val">意思決定速度 3.5倍</div>
+                <div class="testimonial-metric-label">BridgeInsightによるKPIリアルタイム可視化</div>
+              </div>
+              <div class="testimonial-comment">
+                <p>「各部署のExcel集計を待つ必要がなくなり、毎朝9時のダッシュボード確認だけで経営状況を即時把握できるようになりました。」</p>
+                <p>「AIによる異常値アラート検知によって、コスト急増の兆候も早期に察知でき、経営判断の確度が格段に上がりました。」</p>
+              </div>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&auto=format&fit=crop&q=80"
+                alt="NextWave Financial 渡辺取締役" class="author-photo" loading="lazy">
+              <div class="author-meta">
+                <div class="author-company">NextWave Financial株式会社</div>
+                <div class="author-name">渡辺 健太郎 氏</div>
+                <div class="author-title">取締役COO</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         6. お知らせ・プレスリリース（3件のダミー記事）
+         ================================================================== -->
+    <section class="section" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-header text-left"
+          style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <span class="section-subtitle">News &amp; Topics</span>
+            <h2 class="section-title" id="news-title" style="margin-bottom: 0;">最新情報</h2>
+          </div>
+          <span style="font-size: 0.875rem; color: var(--color-text-muted);">お知らせ・プレスリリース</span>
+        </div>
+
+        <div class="news-wrap fade-in">
+          <article class="news-item">
+            <time class="news-date" datetime="2026-11-18">2026.11.18</time>
+            <span class="news-badge press">プレスリリース</span>
+            <span class="news-title">BridgeCoreが生成AI自動仕訳・需要予測機能を標準搭載したメジャーアップデート「v4.2」を提供開始</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </article>
+
+          <article class="news-item">
+            <time class="news-date" datetime="2026-11-05">2026.11.05</time>
+            <span class="news-badge">お知らせ</span>
+            <span class="news-title">日本情報経済社会推進協会（JIPDEC）より「プライバシーマーク（Pマーク）」を更新認定されました</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </article>
+
+          <article class="news-item">
+            <time class="news-date" datetime="2026-10-22">2026.10.22</time>
+            <span class="news-badge press">プレスリリース</span>
+            <span class="news-title">株式会社NextBridge、シリーズBラウンドにおいて総額18億円の資金調達を実施</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         7. 下部CTAセクション
+         ================================================================== -->
+    <section class="section" style="padding-top: 0;" aria-label="お問い合わせ・無料トライアルのご案内">
+      <div class="container">
+        <div class="cta-banner fade-in">
+          <h2 class="cta-banner-title">
+            業務の自動化と意思決定の高速化を、<br>まずは30日間の無料トライアルから。
+          </h2>
+          <p class="cta-banner-text">
+            貴社の現在の業務フローや課題に合わせた最適な構成をご提案します。<br>
+            専任コンサルタントによる無料デモや製品資料も即日送付可能です。
+          </p>
+          <div class="cta-buttons">
+            <a href="contact.html?type=trial" class="btn btn-primary btn-lg">
+              無料トライアル・デモを相談する
+            </a>
+            <a href="contact.html?type=doc" class="btn btn-outline-white btn-lg">
+              製品資料をダウンロードする
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================================
+       共通フッター
+       ================================================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <!-- 会社情報 -->
+        <div>
+          <a href="index.html" class="header-logo" style="color: #fff;">
+            <div class="logo-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="logo-text-wrap">
+              <span class="logo-main" style="color: #fff;">Next<span style="color: #60A5FA;">Bridge</span></span>
+              <span class="logo-sub" style="color: #94A3B8;">株式会社ネクストブリッジ</span>
+            </div>
+          </a>
+          <p class="footer-brand-p">
+            「データとAIの力で、すべての働く人に余白をつくる」をミッションに掲げ、中小〜エンタープライズ企業向けクラウド基幹・業務自動化システムを開発・提供しています。
+          </p>
+        </div>
+
+        <!-- サービス -->
+        <div>
+          <p class="footer-heading">プロダクト</p>
+          <ul class="footer-nav-list">
+            <li><a href="service.html#bridgecore">BridgeCore（基幹）</a></li>
+            <li><a href="service.html#bridgeflow">BridgeFlow（承認）</a></li>
+            <li><a href="service.html#bridgeinsight">BridgeInsight（BI）</a></li>
+            <li><a href="service.html#pricing">料金プラン比較</a></li>
+            <li><a href="service.html#flow">導入までの流れ</a></li>
+          </ul>
+        </div>
+
+        <!-- 会社概要 -->
+        <div>
+          <p class="footer-heading">企業情報</p>
+          <ul class="footer-nav-list">
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="company.html#message">代表メッセージ</a></li>
+            <li><a href="company.html#mission">ミッション・バリュー</a></li>
+            <li><a href="company.html#history">沿革</a></li>
+            <li><a href="company.html#access">アクセス</a></li>
+          </ul>
+        </div>
+
+        <!-- サポート・その他 -->
+        <div>
+          <p class="footer-heading">採用・サポート</p>
+          <ul class="footer-nav-list">
+            <li><a href="recruit.html">採用情報</a></li>
+            <li><a href="recruit.html#jobs">募集職種一覧</a></li>
+            <li><a href="contact.html">お問い合わせ・資料請求</a></li>
+            <li><a href="service.html#faq">よくある質問（FAQ）</a></li>
+            <li><a href="contact.html?type=demo">無料デモ予約</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NextBridge Inc. All Rights Reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">情報セキュリティ基本方針</a>
+          <a href="#">利用規約</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

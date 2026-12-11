@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Blossom | カフェ ブロッサム</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Klee+One:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       CSS Custom Properties
+    ============================================ */
+    :root {
+      --pink-beige: #F5DCE0;
+      --pink-mid: #EDBBCA;
+      --pink-dark: #D4849A;
+      --cream: #FFF8E7;
+      --cream-mid: #F7EDD5;
+      --white: #FFFFFF;
+      --text-dark: #4A3842;
+      --text-mid: #7A5C68;
+      --text-light: #A98898;
+      --shadow-soft: 0 4px 24px rgba(180, 100, 130, 0.10);
+      --shadow-hover: 0 8px 32px rgba(180, 100, 130, 0.18);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --radius-full: 999px;
+      --font-jp: 'M PLUS Rounded 1c', 'Klee One', sans-serif;
+      --font-en: 'Cormorant Garamond', serif;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ============================================
+       Reset & Base
+    ============================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-jp);
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ============================================
+       Utility
+    ============================================ */
+    .container {
+      width: min(1100px, 92%);
+      margin-inline: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title .en {
+      font-family: var(--font-en);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--pink-dark);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title .jp {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 0.15em;
+      display: block;
+    }
+
+    .divider {
+      display: block;
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink-beige), var(--pink-dark), var(--pink-beige));
+      border-radius: var(--radius-full);
+      margin: 1rem auto 0;
+    }
+
+    /* ============================================
+       Header / Navigation
+    ============================================ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 248, 231, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245, 220, 224, 0.5);
+      transition: box-shadow var(--transition);
+    }
+
+    .header.scrolled {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-en {
+      font-family: var(--font-en);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--pink-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .logo-jp {
+      font-size: 0.6rem;
+      font-weight: 400;
+      color: var(--text-light);
+      letter-spacing: 0.2em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-full);
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+
+    .nav a:hover {
+      background: var(--pink-beige);
+      color: var(--pink-dark);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+      background: none;
+      border: none;
+    }
+
+    .hamburger:hover {
+      background: var(--pink-beige);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-mid);
+      border-radius: var(--radius-full);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 248, 231, 0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .mobile-nav a {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      letter-spacing: 0.1em;
+    }
+
+    .mobile-nav-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-mid);
+      padding: 8px;
+    }
+
+    /* ============================================
+       Hero Section
+    ============================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+          rgba(245, 220, 224, 0.75) 0%,
+          rgba(255, 248, 231, 0.55) 50%,
+          rgba(245, 220, 224, 0.4) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 0 4rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(245, 220, 224, 0.8);
+      border-radius: var(--radius-full);
+      padding: 0.35rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-family: var(--font-en);
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      text-shadow: 0 2px 20px rgba(130, 60, 80, 0.3);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title-jp {
+      display: block;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.3em;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-catch {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: var(--text-dark);
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.65);
+      display: inline-block;
+      padding: 0.6rem 2rem;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(8px);
+      letter-spacing: 0.08em;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--pink-dark), #C07090);
+      color: var(--white);
+      padding: 0.85rem 2.5rem;
+      border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      box-shadow: 0 4px 20px rgba(180, 100, 130, 0.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(180, 100, 130, 0.45);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-mid);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px);
+      }
+    }
+
+    /* ============================================
+       Concept Section
+    ============================================ */
+    .concept {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .concept-inner {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .concept-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .concept-image-wrap {
+      position: relative;
+    }
+
+    .concept-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: -16px;
+      right: 16px;
+      bottom: 16px;
+      background: var(--pink-beige);
+      border-radius: var(--radius-lg);
+      z-index: 0;
+    }
+
+    .concept-image {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .concept-text .section-title {
+      text-align: left;
+    }
+
+    .concept-text .section-title .divider {
+      margin-left: 0;
+    }
+
+    .concept-lead {
+      font-size: clamp(1rem, 2.5vw, 1.1rem);
+      color: var(--text-dark);
+      font-weight: 500;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .concept-body {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 2;
+    }
+
+    .concept-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.8rem;
+    }
+
+    .concept-tag {
+      background: var(--pink-beige);
+      color: var(--pink-dark);
+      padding: 0.3rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================
+       Menu Section
+    ============================================ */
+    .menu {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .menu-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-card:hover .menu-card-img {
+      transform: scale(1.04);
+    }
+
+    .menu-card-img-wrap {
+      overflow: hidden;
+    }
+
+    .menu-card-body {
+      padding: 1.4rem 1.4rem 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--pink-dark);
+      background: var(--pink-beige);
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+
+    .menu-card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      flex: 1;
+    }
+
+    .menu-card-price {
+      font-family: var(--font-en);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--pink-dark);
+      margin-top: 1rem;
+    }
+
+    /* ============================================
+       Info Section
+    ============================================ */
+    .info {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .info-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+
+    .info-card-title {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card-title::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--pink-dark);
+      border-radius: var(--radius-full);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(245, 220, 224, 0.6);
+      align-items: flex-start;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-row-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      min-width: 72px;
+      padding-top: 0.1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .info-row-value {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       Access / Map Section
+    ============================================ */
+    .access {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+
+    .map-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      margin-top: 2rem;
+      aspect-ratio: 16/7;
+      background: var(--pink-beige);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .map-placeholder {
+      text-align: center;
+      color: var(--text-mid);
+    }
+
+    .map-placeholder .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .map-placeholder p {
+      font-size: 0.85rem;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+      background: var(--pink-dark);
+      color: var(--white);
+      padding: 0.6rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .map-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(180, 100, 130, 0.3);
+    }
+
+    /* ============================================
+       Footer
+    ============================================ */
+    .footer {
+      background: var(--text-dark);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-logo-en {
+      font-family: var(--font-en);
+      font-size: 1.8rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--pink-beige);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .footer-sns {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-sns a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.7);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .footer-sns a:hover {
+      background: var(--pink-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.5);
+      transition: color var(--transition);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-nav a:hover {
+      color: var(--pink-beige);
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ============================================
+       Floating decoration elements
+    ============================================ */
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================
+       Fade-in animation
+    ============================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .fade-in-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .fade-in-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .fade-in-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ============================================
+       Responsive tweaks
+    ============================================ */
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-title {
+        letter-spacing: -0.02em;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .concept-image-wrap::before {
+        top: -10px;
+        left: -10px;
+        right: 10px;
+        bottom: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==============================
+       Header
+  ============================== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-en">Cafe Blossom</span>
+        <span class="logo-jp">カフェ ブロッサム</span>
+      </a>
+
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#concept">コンセプト</a>
+        <a href="#menu">メニュー</a>
+        <a href="#info">店舗情報</a>
+        <a href="#access">アクセス</a>
+      </nav>
+
+      <button class="hamburger" aria-label="メニューを開く" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="メニューを閉じる">✕</button>
+    <a href="#concept" class="mobile-nav-link">コンセプト</a>
+    <a href="#menu" class="mobile-nav-link">メニュー</a>
+    <a href="#info" class="mobile-nav-link">店舗情報</a>
+    <a href="#access" class="mobile-nav-link">アクセス</a>
+  </div>
+
+  <main>
+
+    <!-- ==============================
+         Hero Section
+    ============================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <span class="hero-badge">☕ Sweet &amp; Coffee Specialty</span>
+
+        <h1 class="hero-title">
+          Cafe Blossom
+          <span class="hero-title-jp">カフェ ブロッサム</span>
+        </h1>
+
+        <p class="hero-catch">
+          あなたの日常に、ひとときの花を咲かせる場所。
+        </p>
+
+        <a href="#menu" class="hero-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8l4 4-4 4M3 12h18" />
+          </svg>
+          メニューを見る
+        </a>
+      </div>
+
+      <div class="hero-scroll">
+        <span>SCROLL</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==============================
+         Concept Section
+    ============================== -->
+    <section class="concept" id="concept">
+      <div class="container">
+        <div class="concept-inner">
+          <div class="concept-image-wrap fade-in">
+            <img class="concept-image" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80"
+              alt="カフェの温かな内装" loading="lazy" />
+          </div>
+
+          <div class="concept-text">
+            <div class="section-title fade-in">
+              <span class="en">Our Concept</span>
+              <span class="jp">わたしたちのこだわり</span>
+              <span class="divider"></span>
+            </div>
+
+            <p class="concept-lead fade-in fade-in-delay-1">
+              「日常に、小さな幸せを」
+            </p>
+
+            <p class="concept-body fade-in fade-in-delay-2">
+              Cafe Blossomは、地元の商店街に根ざした小さなカフェです。
+              厳選した豆を丁寧にハンドドリップしたコーヒーと、季節の素材を活かした手作りスイーツで、
+              あなたのかけがえない「ほっとする時間」をお届けします。<br><br>
+              忙しい毎日の中で、ふと立ち寄れる、心のよりどころ。
+              そんな場所でありたいと願っています。
+            </p>
+
+            <div class="concept-tags fade-in fade-in-delay-3">
+              <span class="concept-tag">🌸 手作りスイーツ</span>
+              <span class="concept-tag">☕ スペシャルティコーヒー</span>
+              <span class="concept-tag">🌿 厳選素材</span>
+              <span class="concept-tag">💐 季節限定メニュー</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         Menu Section
+    ============================== -->
+    <section class="menu" id="menu">
+      <div class="container">
+        <div class="section-title fade-in">
+          <span class="en">Our Menu</span>
+          <span class="jp">おすすめメニュー</span>
+          <span class="divider"></span>
+        </div>
+
+        <div class="menu-grid">
+
+          <!-- Card 1 -->
+          <article class="menu-card fade-in fade-in-delay-1">
+            <div class="menu-card-img-wrap">
+              <img class="menu-card-img" src="https://images.unsplash.com/photo-1501959915551-4e8d30928317?w=600&q=80"
+                alt="ストロベリーラテ" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-label">🍓 Drink</span>
+              <h3 class="menu-card-name">ストロベリーラテ</h3>
+              <p class="menu-card-desc">
+                国産いちごをたっぷり使ったフレッシュなラテ。ほんのり甘くて、見た目にもかわいい一杯。
+              </p>
+              <span class="menu-card-price">¥650</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="menu-card fade-in fade-in-delay-2">
+            <div class="menu-card-img-wrap">
+              <img class="menu-card-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80"
+                alt="季節のタルト" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-label">🥧 Sweets</span>
+              <h3 class="menu-card-name">季節のタルト</h3>
+              <p class="menu-card-desc">
+                旬のフルーツをのせた、サクサクのタルト生地。毎月変わるフレーバーをお楽しみください。
+              </p>
+              <span class="menu-card-price">¥580</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="menu-card fade-in fade-in-delay-3">
+            <div class="menu-card-img-wrap">
+              <img class="menu-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+                alt="ブロッサムブレンド" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-label">☕ Coffee</span>
+              <h3 class="menu-card-name">ブロッサムブレンド</h3>
+              <p class="menu-card-desc">
+                お店オリジナルブレンド。ほのかな甘みと華やかな香りが特徴の、定番の一杯です。
+              </p>
+              <span class="menu-card-price">¥500</span>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="menu-card fade-in fade-in-delay-4">
+            <div class="menu-card-img-wrap">
+              <img class="menu-card-img" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80"
+                alt="抹茶カヌレ" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-label">🍵 Sweets</span>
+              <h3 class="menu-card-name">抹茶カヌレ</h3>
+              <p class="menu-card-desc">
+                国産抹茶をたっぷり練り込んだ、外はカリッと中はしっとりのカヌレ。ほろ苦さが大人の味。
+              </p>
+              <span class="menu-card-price">¥420</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         Info Section
+    ============================== -->
+    <section class="info" id="info">
+      <div class="container">
+        <div class="section-title fade-in">
+          <span class="en">Shop Info</span>
+          <span class="jp">店舗情報</span>
+          <span class="divider"></span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card fade-in fade-in-delay-1">
+            <div class="info-card-title">INFORMATION</div>
+
+            <div class="info-row">
+              <span class="info-row-label">店名</span>
+              <span class="info-row-value">Cafe Blossom（カフェ ブロッサム）</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row-label">住所</span>
+              <span class="info-row-value">〒000-0000<br>○○県○○市本町商店街 2-5-8<br>ブロッサムビル 1F</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row-label">電話</span>
+              <span class="info-row-value">000-0000-0000</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row-label">Email</span>
+              <span class="info-row-value">hello@cafe-blossom.jp</span>
+            </div>
+          </div>
+
+          <div class="info-card fade-in fade-in-delay-2">
+            <div class="info-card-title">HOURS</div>
+
+            <div class="info-row">
+              <span class="info-row-label">営業時間</span>
+              <span class="info-row-value">10:00 〜 19:00<br><small style="color:var(--text-light);">L.O. フード 18:30 /
+                  ドリンク 18:45</small></span>
+            </div>
+            <div class="info-row">
+              <span class="info-row-label">定休日</span>
+              <span class="info-row-value">毎週水曜日<br><small style="color:var(--text-light);">※祝日は営業いたします</small></span>
+            </div>
+            <div class="info-row">
+              <span class="info-row-label">席数</span>
+              <span class="info-row-value">18席（テーブル席・カウンター席）</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row-label">支払</span>
+              <span class="info-row-value">現金・各種クレジットカード<br>PayPay / iD / 交通系IC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         Access Section
+    ============================== -->
+    <section class="access" id="access">
+      <div class="container">
+        <div class="section-title fade-in">
+          <span class="en">Access</span>
+          <span class="jp">アクセス</span>
+          <span class="divider"></span>
+        </div>
+
+        <div class="map-wrap fade-in">
+          <!-- Google Map embed placeholder -->
+          <!-- 実際の埋め込みコードを下記に貼り付けてください -->
+          <div class="map-placeholder">
+            <span class="icon">📍</span>
+            <p style="font-weight:600; color:var(--text-dark); margin-bottom:0.4rem;">○○県○○市本町商店街 2-5-8</p>
+            <p>Googleマップ埋め込みエリア</p>
+            <p style="font-size:0.78rem; margin-top:0.3rem; color:var(--text-light);">
+              &lt;iframe&gt; タグをここに貼り付けてください
+            </p>
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="map-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Google マップで開く
+            </a>
+          </div>
+        </div>
+
+        <p style="text-align:center; font-size:0.85rem; color:var(--text-mid); margin-top:1.5rem;">
+          🚃 ○○線「○○駅」北口より徒歩5分 ／ 本町商店街アーケード内
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==============================
+       Footer
+  ============================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo-en">Cafe Blossom</span>
+      <span class="footer-tagline">あなたの日常に、ひとときの花を。</span>
+
+      <!-- SNS Links -->
+      <div class="footer-sns">
+        <!-- Instagram -->
+        <a href="#" aria-label="Instagram" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <!-- X (Twitter) -->
+        <a href="#" aria-label="X（Twitter）" title="X（Twitter）">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" aria-label="Facebook" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+        </a>
+        <!-- LINE -->
+        <a href="#" aria-label="LINE公式アカウント" title="LINE">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <nav class="footer-nav">
+        <a href="#concept">コンセプト</a>
+        <a href="#menu">メニュー</a>
+        <a href="#info">店舗情報</a>
+        <a href="#access">アクセス</a>
+        <a href="#">プライバシーポリシー</a>
+      </nav>
+
+      <p class="footer-copy">
+        &copy; 2026 Cafe Blossom. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==============================
+       JavaScript
+  ============================== -->
+  <script>
+    // ---- Header scroll effect ----
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ---- Hero parallax (subtle) ----
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      heroBg.style.transform = `scale(1.05) translateY(${scrolled * 0.25}px)`;
+    }, { passive: true });
+
+    // ---- Hamburger menu ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    // ---- Fade-in on scroll ----
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ---- Hero bg Ken Burns ----
+    const heroBgEl = document.getElementById('heroBg');
+    heroBgEl.style.transform = 'scale(1)';
+    setTimeout(() => {
+      heroBgEl.style.transition = 'transform 10s ease-out';
+      heroBgEl.style.transform = 'scale(1.08)';
+    }, 100);
+  </script>
+
+</body>
+
+</html>

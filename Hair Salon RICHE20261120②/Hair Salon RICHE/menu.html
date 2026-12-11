@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu &amp; Price | Hair Salon RICHE</title>
+  <meta name="description" content="Hair Salon RICHEのメニュー・料金表。カット・カラー・パーマ・トリートメントをご用意しています。">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      height: 400px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 76px;
+    }
+    .page-hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1600&q=80&auto=format&fit=crop')
+                  center/cover no-repeat;
+      filter: brightness(.55);
+    }
+    .page-hero__content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .page-hero__label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .page-hero__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300;
+      letter-spacing: .15em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .page-hero__sub {
+      font-size: 13px;
+      color: rgba(255,255,255,.65);
+      letter-spacing: .15em;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      background: var(--gray);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-md);
+    }
+    .breadcrumb ul {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--gray-dk);
+    }
+    .breadcrumb ul li::after { content: ' /'; margin-left: 8px; }
+    .breadcrumb ul li:last-child::after { content: none; }
+    .breadcrumb ul li:last-child { color: var(--black); }
+    .breadcrumb a:hover { color: var(--gold); }
+
+    /* ===== NOTICE ===== */
+    .price-notice {
+      background: var(--black);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 16px 24px;
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+    .price-notice strong { color: var(--gold); }
+
+    /* ===== MENU CATEGORIES ===== */
+    .menu-category {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--gray-md);
+    }
+    .menu-category:last-of-type { border-bottom: none; }
+
+    .menu-cat-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .menu-cat-no {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 80px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--gray-md);
+      letter-spacing: -.02em;
+    }
+    .menu-cat-info {}
+    .menu-cat-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: .15em;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .menu-cat-ja {
+      font-size: 12px;
+      letter-spacing: .15em;
+      color: var(--gold);
+    }
+
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .menu-table tr {
+      border-bottom: 1px solid var(--gray-md);
+      transition: background var(--transition);
+    }
+    .menu-table tr:first-child { border-top: 1px solid var(--gray-md); }
+    .menu-table tr:hover { background: var(--gray); }
+    .menu-table td {
+      padding: 22px 8px;
+      font-size: 14px;
+      letter-spacing: .05em;
+    }
+    .menu-table td:first-child {
+      font-family: 'Noto Serif JP', serif;
+      color: var(--black);
+      padding-left: 0;
+    }
+    .menu-table td.desc {
+      color: var(--gray-dk);
+      font-size: 12px;
+    }
+    .menu-table td.price {
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: .05em;
+      color: var(--black);
+      white-space: nowrap;
+      padding-right: 0;
+    }
+    .menu-table td.price span {
+      font-size: 11px;
+      color: var(--gray-dk);
+      font-family: 'Noto Serif JP', serif;
+      letter-spacing: .05em;
+      margin-left: 4px;
+    }
+    .menu-table td.price em {
+      font-style: normal;
+      font-size: 14px;
+      color: var(--gold);
+      margin-left: 4px;
+    }
+
+    /* ===== COUPON BANNER ===== */
+    .coupon-section {
+      background: var(--black);
+      padding: 100px 0;
+    }
+    .coupon-banner {
+      border: 1px solid rgba(201,169,110,.35);
+      padding: 64px 56px;
+      text-align: center;
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .coupon-banner::before,
+    .coupon-banner::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201,169,110,.2);
+      pointer-events: none;
+    }
+    .coupon-banner__tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 11px;
+      letter-spacing: .3em;
+      padding: 6px 24px;
+      margin-bottom: 32px;
+    }
+    .coupon-banner__pct {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 14vw, 10rem);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+    .coupon-banner__pct sup { font-size: .4em; vertical-align: top; margin-top: .4em; }
+    .coupon-banner__pct sub { font-size: .3em; vertical-align: bottom; }
+    .coupon-banner__title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: .15em;
+      margin-bottom: 24px;
+    }
+    .coupon-banner__body {
+      font-size: 12px;
+      color: rgba(255,255,255,.5);
+      line-height: 2;
+      letter-spacing: .08em;
+      margin-bottom: 40px;
+    }
+    .coupon-code {
+      display: inline-block;
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      letter-spacing: .3em;
+      padding: 12px 40px;
+      margin-bottom: 32px;
+    }
+    .coupon-banner small {
+      display: block;
+      font-size: 10px;
+      color: rgba(255,255,255,.3);
+      letter-spacing: .08em;
+      margin-top: 24px;
+    }
+
+    /* ===== ADD-ON NOTE ===== */
+    .addon-note {
+      background: var(--gray);
+      border-left: 2px solid var(--gold);
+      padding: 20px 28px;
+      margin-top: 56px;
+      font-size: 12px;
+      color: #555;
+      line-height: 2;
+      letter-spacing: .05em;
+    }
+
+    @media (max-width: 768px) {
+      .menu-cat-no { font-size: 48px; }
+      .menu-cat-en { font-size: 24px; }
+      .menu-table td.desc { display: none; }
+      .coupon-banner { padding: 48px 24px; }
+      .coupon-banner__pct { font-size: 5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <a href="index.html" class="site-logo">
+    <span class="site-logo__en">HAIR SALON RICHE</span>
+    <span class="site-logo__ja">ヘアサロン　リッシュ</span>
+  </a>
+  <nav class="site-nav">
+    <ul class="site-nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu &amp; Price</a></li>
+      <li><a href="salon.html">Salon Info</a></li>
+    </ul>
+    <a href="index.html#reserve" class="btn btn--fill nav-reserve">ご予約</a>
+  </nav>
+  <button class="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu &amp; Price</a>
+  <a href="salon.html">Salon Info</a>
+  <a href="index.html#reserve" class="btn btn--fill" style="margin-top:16px;min-width:160px;">ご予約</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="page-hero__content">
+    <span class="page-hero__label">Our Services</span>
+    <h1 class="page-hero__title">Menu &amp; Price</h1>
+    <p class="page-hero__sub">メニュー・料金表</p>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>Menu &amp; Price</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PRICE NOTICE -->
+<div class="price-notice">
+  表示価格はすべて<strong>税込み（消費税10%）</strong>です。メニューにより別途シャンプー・ブロー代が含まれます。
+</div>
+
+<!-- MENU CONTENT -->
+<main>
+  <div class="container">
+
+    <!-- 01 CUT -->
+    <section class="menu-category reveal" id="cut">
+      <div class="menu-cat-header">
+        <span class="menu-cat-no">01</span>
+        <div class="menu-cat-info">
+          <div class="menu-cat-en">Cut</div>
+          <div class="menu-cat-ja">カット</div>
+        </div>
+      </div>
+      <table class="menu-table">
+        <tbody>
+          <tr>
+            <td>レディースカット</td>
+            <td class="desc">カウンセリング・シャンプー・ブロー込み</td>
+            <td class="price">¥7,700<em>（税込）</em></td>
+          </tr>
+          <tr>
+            <td>メンズカット</td>
+            <td class="desc">カウンセリング・シャンプー・ブロー込み</td>
+            <td class="price">¥6,600<em>（税込）</em></td>
+          </tr>
+          <tr>
+            <td>前髪カット</td>
+            <td class="desc">前髪のみのカット（シャンプーなし）</td>
+            <td class="price">¥1,100<em>（税込）</em></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="addon-note">
+        ※カット料金にはシャンプー・ブロー・スタイリングが含まれます。<br>
+        ※前髪カットはシャンプーなしの簡易施術となります。
+      </div>
+    </section>
+
+    <!-- 02 COLOR -->
+    <section class="menu-category reveal" id="color">
+      <div class="menu-cat-header">
+        <span class="menu-cat-no">02</span>
+        <div class="menu-cat-info">
+          <div class="menu-cat-en">Color</div>
+          <div class="menu-cat-ja">カラー</div>
+        </div>
+      </div>
+      <table class="menu-table">
+        <tbody>
+          <tr>
+            <td>フルカラー</td>
+            <td class="desc">全体染め。髪の長さにより料金変動あり</td>
+            <td class="price">¥8,800<em> 〜</em></td>
+          </tr>
+          <tr>
+            <td>リタッチカラー</td>
+            <td class="desc">根元部分のカラーリタッチ（約4〜8cm）</td>
+            <td class="price">¥6,600<em> 〜</em></td>
+          </tr>
+          <tr>
+            <td>ハイライト</td>
+            <td class="desc">部分的に明るさをプラス、立体感を演出</td>
+            <td class="price">¥5,500<em> 〜</em></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="addon-note">
+        ※カラーメニューは別途カット料金が必要です。<br>
+        ※ダメージレベルや髪の長さにより料金が変動することがございます。<br>
+        ※〜のついた料金は最低料金です。カウンセリング後に正式なお見積りをご提示します。
+      </div>
+    </section>
+
+    <!-- 03 PERM -->
+    <section class="menu-category reveal" id="perm">
+      <div class="menu-cat-header">
+        <span class="menu-cat-no">03</span>
+        <div class="menu-cat-info">
+          <div class="menu-cat-en">Perm</div>
+          <div class="menu-cat-ja">パーマ</div>
+        </div>
+      </div>
+      <table class="menu-table">
+        <tbody>
+          <tr>
+            <td>デジタルパーマ</td>
+            <td class="desc">熱を使ったパーマ。持続性が高くくっきりとしたウェーブに</td>
+            <td class="price">¥13,200<em> 〜</em></td>
+          </tr>
+          <tr>
+            <td>コスメパーマ</td>
+            <td class="desc">コスメ系薬剤で自然なウェーブ。ダメージを抑えて施術</td>
+            <td class="price">¥11,000<em> 〜</em></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="addon-note">
+        ※パーマメニューは別途カット料金が必要です。<br>
+        ※髪の長さ・量・ダメージ状態により価格が変動します。<br>
+        ※施術前のカウンセリングで毛髪診断を行います。
+      </div>
+    </section>
+
+    <!-- 04 TREATMENT -->
+    <section class="menu-category reveal" id="treatment">
+      <div class="menu-cat-header">
+        <span class="menu-cat-no">04</span>
+        <div class="menu-cat-info">
+          <div class="menu-cat-en">Treatment</div>
+          <div class="menu-cat-ja">トリートメント</div>
+        </div>
+      </div>
+      <table class="menu-table">
+        <tbody>
+          <tr>
+            <td>TOKIOインカラミ トリートメント</td>
+            <td class="desc">業界最高峰。サロン専売トリートメントで集中補修</td>
+            <td class="price">¥5,500<em> 〜</em></td>
+          </tr>
+          <tr>
+            <td>髪質改善トリートメント</td>
+            <td class="desc">縮毛矯正に近い効果。ツヤと扱いやすさを実現</td>
+            <td class="price">¥16,500<em> 〜</em></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="addon-note">
+        ※トリートメントメニューは他メニューとの組み合わせも可能です。<br>
+        ※髪の状態により効果が異なります。カウンセリング時にご相談ください。
+      </div>
+    </section>
+
+  </div><!-- /container -->
+</main>
+
+<!-- COUPON SECTION -->
+<section class="coupon-section" id="coupon">
+  <div class="container">
+    <div class="coupon-banner reveal">
+      <span class="coupon-banner__tag">FIRST VISIT SPECIAL</span>
+      <div class="coupon-banner__pct">
+        <sup>初回</sup>20<sub>%OFF</sub>
+      </div>
+      <h2 class="coupon-banner__title">初回ご来店限定クーポン</h2>
+      <p class="coupon-banner__body">
+        初めてご来店のお客様限定で、全メニュー20%OFFにてご提供しております。<br>
+        ご予約の際に「初回クーポン希望」とお伝えいただくか、<br>
+        下記クーポンコードをご入力ください。
+      </p>
+      <div class="coupon-code">RICHE-FIRST-20</div>
+      <a href="index.html#reserve" class="btn btn--fill" style="background:var(--gold);border-color:var(--gold);">
+        このクーポンで予約する
+      </a>
+      <small>※お一人様1回限り有効 ／ 他クーポンとの併用不可 ／ 有効期限：初来店日より30日以内</small>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="footer-logo__en">HAIR SALON RICHE</div>
+        <div class="footer-logo__ja">ヘアサロン　リッシュ</div>
+        <p>東京都渋谷区神宮前4-XX-XX 2F<br>表参道駅A2出口 徒歩3分<br>Tel: 03-XXXX-XXXX</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu &amp; Price</a></li>
+          <li><a href="salon.html">Salon Info</a></li>
+          <li><a href="index.html#reserve">Reservation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li>平日 10:00 — 20:00</li>
+          <li>土日祝 9:00 — 19:00</li>
+          <li>定休日：毎週火曜日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hair Salon RICHE. All rights reserved.</span>
+      <span>Omotesando, Tokyo</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご予約・店舗情報 | Trattoria SOLE（トラットリア ソーレ）代々木上原</title>
+  <meta name="description" content="Trattoria SOLEのオンライン予約ページ。24時間受付のWeb予約フォーム、お電話でのご予約案内（03-XXXX-XXXX）、キャンセルポリシー、代々木上原駅からのアクセスマップを掲載。">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Floating Fixed Reservation Bar (常に見える位置に固定) -->
+  <aside class="floating-reserve-bar" aria-label="クイックWeb予約">
+    <div class="floating-reserve-info">
+      <span class="floating-reserve-label">RESERVATION</span>
+      <span class="floating-reserve-sub">Web予約 24時間受付中</span>
+    </div>
+    <a href="#reserveFormBox" class="btn-floating-action">
+      <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+      フォームへ進む
+    </a>
+  </aside>
+
+  <!-- Global Header (ロゴ中央、ナビ下部、予約ボタン固定) -->
+  <header class="header-wrapper">
+    <div class="header-top">
+      <button class="mobile-nav-toggle" aria-label="メニューを開閉する" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="50" cy="50" r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+            <path d="M50 14 L50 24 M50 76 L50 86 M14 50 L24 50 M76 50 L86 50 M25 25 L32 32 M68 68 L75 75 M75 25 L68 32 M25 75 L32 68" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-title">Trattoria SOLE</div>
+        <span class="brand-subtitle">Dal 2011 &bull; Yoyogi-Uehara</span>
+      </a>
+
+      <div class="header-cta-slot">
+        <a href="#reserveFormBox" class="btn-header-reserve">
+          <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+          RESERVATION / ご予約
+        </a>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="メインナビゲーション">
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a href="index.html">
+            <span class="en">HOME</span>
+            <span class="jp">トップ</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="menu.html">
+            <span class="en">MENU</span>
+            <span class="jp">お料理・コース</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="wine.html">
+            <span class="en">WINE & PAIRING</span>
+            <span class="jp">ワイン・ペアリング</span>
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="reservation.html">
+            <span class="en">RESERVATION</span>
+            <span class="jp">ご予約・店舗案内</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-banner">
+      <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1920&q=80" alt="エレガントなテーブルセッティングと温かい光" class="page-banner-img">
+      <div class="page-banner-overlay"></div>
+      <div class="page-banner-content">
+        <h1 class="page-banner-title">Prenotazione</h1>
+        <p class="page-banner-sub">ご予約・店舗案内</p>
+      </div>
+    </section>
+
+    <!-- Reservation & Store Section -->
+    <section class="container" style="padding-top: 40px;">
+      <div class="section-title-wrap" style="margin-bottom: 40px;">
+        <span class="section-en-title">Reserve Your Table</span>
+        <span class="section-jp-title">Webオンライン予約</span>
+        <p class="section-lead-text">
+          記念日、お誕生日、大切な方とのご会食に。<br>
+          24時間いつでもWebよりご予約リクエストをお送りいただけます。
+        </p>
+      </div>
+
+      <div class="reservation-layout-grid">
+        <!-- Left Column: Form Box -->
+        <div class="reservation-form-box" id="reserveFormBox">
+          <h2 style="font-size:1.4rem; color:var(--color-wine); margin-bottom:24px; font-weight:600; border-bottom:1px solid var(--color-border); padding-bottom:12px;">
+            ご予約フォーム
+          </h2>
+
+          <form id="reservationForm" novalidate>
+            <!-- Date & Time Row -->
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="reserveDate" class="form-label">
+                  ご希望日 <span class="badge-required">必須</span>
+                </label>
+                <input type="date" id="reserveDate" class="form-control" required>
+                <div id="reserveDate-error" class="form-error-msg"></div>
+                <div class="form-hint">※前日までのご予約を承っております。</div>
+              </div>
+
+              <div class="form-group">
+                <label for="reserveTime" class="form-label">
+                  ご希望時間 <span class="badge-required">必須</span>
+                </label>
+                <select id="reserveTime" class="form-control" required>
+                  <option value="">選択してください</option>
+                  <optgroup label="【ランチタイム】">
+                    <option value="11:30">11:30</option>
+                    <option value="12:00">12:00</option>
+                    <option value="12:30">12:30</option>
+                    <option value="13:00">13:00</option>
+                  </optgroup>
+                  <optgroup label="【ディナータイム】">
+                    <option value="17:30">17:30</option>
+                    <option value="18:00">18:00</option>
+                    <option value="18:30">18:30</option>
+                    <option value="19:00">19:00</option>
+                    <option value="19:30">19:30</option>
+                    <option value="20:00">20:00</option>
+                    <option value="20:30">20:30</option>
+                  </optgroup>
+                </select>
+                <div id="reserveTime-error" class="form-error-msg"></div>
+              </div>
+            </div>
+
+            <!-- Guests & Course Row -->
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="reserveGuests" class="form-label">
+                  人数 <span class="badge-required">必須</span>
+                </label>
+                <select id="reserveGuests" class="form-control" required>
+                  <option value="">人数を選択してください</option>
+                  <option value="1">1名様</option>
+                  <option value="2">2名様（記念日・デート推奨）</option>
+                  <option value="3">3名様</option>
+                  <option value="4">4名様</option>
+                  <option value="5">5名様</option>
+                  <option value="6">6名様</option>
+                  <option value="7">7名様</option>
+                  <option value="8">8名様</option>
+                </select>
+                <div id="reserveGuests-error" class="form-error-msg"></div>
+                <div class="form-hint">※9名様以上はお電話にて承ります。</div>
+              </div>
+
+              <div class="form-group">
+                <label for="reserveCourse" class="form-label">
+                  コース選択 <span class="badge-required">必須</span>
+                </label>
+                <select id="reserveCourse" class="form-control" required>
+                  <option value="">コースを選択してください</option>
+                  <option value="alacarte">お席のみ（アラカルト注文）</option>
+                  <option value="lunch_3800">ランチコース（¥3,800/人・税込）</option>
+                  <option value="dinner_8500">ディナーコース（¥8,500/人・税込）</option>
+                  <option value="anniversary_12000">記念日アニバーサリーコース（¥12,000/人・税込）</option>
+                </select>
+                <div id="reserveCourse-error" class="form-error-msg"></div>
+              </div>
+            </div>
+
+            <!-- Customer Name -->
+            <div class="form-group">
+              <label for="reserveName" class="form-label">
+                お名前 <span class="badge-required">必須</span>
+              </label>
+              <input type="text" id="reserveName" class="form-control" placeholder="例：山田 太郎" required>
+              <div id="reserveName-error" class="form-error-msg"></div>
+            </div>
+
+            <!-- Tel & Email Row -->
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="reserveTel" class="form-label">
+                  お電話番号 <span class="badge-required">必須</span>
+                </label>
+                <input type="tel" id="reserveTel" class="form-control" placeholder="例：090-1234-5678" required>
+                <div id="reserveTel-error" class="form-error-msg"></div>
+                <div class="form-hint">※当日ご連絡が取れる番号をご入力ください。</div>
+              </div>
+
+              <div class="form-group">
+                <label for="reserveEmail" class="form-label">
+                  メールアドレス <span class="badge-required">必須</span>
+                </label>
+                <input type="email" id="reserveEmail" class="form-control" placeholder="例：yamada@example.com" required>
+                <div id="reserveEmail-error" class="form-error-msg"></div>
+                <div class="form-hint">※予約確認メールをお送りします。</div>
+              </div>
+            </div>
+
+            <!-- Requests & Allergies -->
+            <div class="form-group">
+              <label for="reserveRequests" class="form-label">
+                アレルギー・ご要望・記念日メッセージ <span class="badge-optional">任意</span>
+              </label>
+              <textarea id="reserveRequests" class="form-control" rows="4" placeholder="・アレルギーや苦手な食材がございましたら対象の方の人数と併せてご記入ください。&#10;・記念日コースをご利用の方はデザートプレートへのご希望メッセージ（例：Happy Birthday Hanako）をご記入ください。&#10;・お席のご希望（テーブル席、カウンター席など）"></textarea>
+            </div>
+
+            <div style="text-align: center; margin-top: 36px;">
+              <button type="submit" class="btn-primary" style="width: 100%; max-width: 380px; padding: 18px; font-size: 1rem; cursor: pointer;">
+                予約内容を確認する
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Sidebar (Telephone, Policy, Shop Info, Map) -->
+        <aside class="reservation-sidebar">
+          <!-- Telephone Guide Card (電話予約の案内) -->
+          <div class="info-card">
+            <h3 class="info-card-title">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              お電話でのご予約・お問い合わせ
+            </h3>
+            <p class="tel-reserve-lead">
+              当日のご予約、9名様以上での貸切や団体利用、または特別なワインの手配などは、お電話にて直接お申し付けください。
+            </p>
+            <a href="tel:03-XXXX-XXXX" class="tel-number-display">
+              03-XXXX-XXXX
+            </a>
+            <div class="tel-hours">
+              電話受付時間：10:30 &sim; 22:00（定休日を除く）
+            </div>
+          </div>
+
+          <!-- Cancellation Policy (キャンセルポリシー) -->
+          <div class="info-card">
+            <h3 class="info-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              キャンセルポリシーについて
+            </h3>
+            <ul class="policy-list">
+              <li>食材の厳選と仕込みを行っておりますため、ご予約のお取り消し・人数変更は前日21:00までにご連絡をお願い申し上げます。</li>
+              <li><strong>前日キャンセル：</strong>コース料金の50%</li>
+              <li><strong>当日キャンセル・無断キャンセル：</strong>コース料金の100%</li>
+              <li>記念日コースや貸切をご予約の場合、3日前よりキャンセル料が発生する場合がございますのでご了承ください。</li>
+            </ul>
+          </div>
+
+          <!-- Shop Details & Access Map (店舗情報・アクセスマップ) -->
+          <div class="info-card">
+            <h3 class="info-card-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              店舗情報・アクセス
+            </h3>
+            <table class="store-detail-table">
+              <tbody>
+                <tr>
+                  <th>店名</th>
+                  <td>Trattoria SOLE（トラットリア ソーレ）</td>
+                </tr>
+                <tr>
+                  <th>住所</th>
+                  <td>〒151-0064 東京都渋谷区上原1丁目XX-XX</td>
+                </tr>
+                <tr>
+                  <th>最寄り駅</th>
+                  <td>小田急線・東京メトロ千代田線「代々木上原駅」南口より徒歩3分</td>
+                </tr>
+                <tr>
+                  <th>営業時間</th>
+                  <td>
+                    ランチ：11:30 &sim; 14:30 (L.O. 14:00)<br>
+                    ディナー：17:30 &sim; 22:30 (L.O. 21:30)
+                  </td>
+                </tr>
+                <tr>
+                  <th>定休日</th>
+                  <td>火曜日・第2水曜日</td>
+                </tr>
+                <tr>
+                  <th>席数</th>
+                  <td>全26席（テーブル20席 / カウンター6席、個室なし）</td>
+                </tr>
+                <tr>
+                  <th>ドレスコード</th>
+                  <td>スマートカジュアル推奨（過度な軽装はお控えください）</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Styled Map Area -->
+            <div class="map-embed-placeholder">
+              <iframe 
+                title="Trattoria SOLE アクセスマップ（代々木上原）"
+                src="https://maps.google.com/maps?q=Yoyogi-Uehara+Station&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reservation Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalConfirmTitle">
+    <div class="modal-dialog">
+      <div id="modalContentBox">
+        <div class="modal-header">
+          <div class="modal-title-it">Conferma Prenotazione</div>
+          <h3 id="modalConfirmTitle" class="modal-title-jp">ご予約内容の確認</h3>
+          <p style="font-size:0.82rem; color:var(--color-text-sub); margin-top:4px;">
+            以下の内容でリクエストを送信いたします。
+          </p>
+        </div>
+
+        <div class="modal-summary-list">
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">ご希望日</span>
+            <span class="modal-summary-val" id="summaryDate">-</span>
+          </div>
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">ご希望時間</span>
+            <span class="modal-summary-val" id="summaryTime">-</span>
+          </div>
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">人数</span>
+            <span class="modal-summary-val" id="summaryGuests">-</span>
+          </div>
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">コース</span>
+            <span class="modal-summary-val" id="summaryCourse">-</span>
+          </div>
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">お名前</span>
+            <span class="modal-summary-val" id="summaryName">-</span>
+          </div>
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">お電話番号</span>
+            <span class="modal-summary-val" id="summaryTel">-</span>
+          </div>
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">メールアドレス</span>
+            <span class="modal-summary-val" id="summaryEmail">-</span>
+          </div>
+          <div class="modal-summary-row">
+            <span class="modal-summary-label">ご要望</span>
+            <span class="modal-summary-val" id="summaryRequests" style="font-size:0.85rem; font-weight:normal; color:var(--color-text-main);">-</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="closeModalBtn" class="btn-outline" style="color:var(--color-brown); border-color:var(--color-brown); padding:12px 24px; font-size:0.88rem; cursor:pointer;">
+            修正する
+          </button>
+          <button type="button" id="submitFinalBtn" class="btn-primary" style="padding:12px 32px; font-size:0.88rem; cursor:pointer;">
+            この内容で予約を確定する
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="global-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">Trattoria SOLE</div>
+          <span class="footer-brand-sub">DAL 2011 &bull; YOYOGI-UEHARA</span>
+          <p class="footer-concept-quote">
+            「太陽のように温かい、本場の味を。」<br>
+            東京・代々木上原の路地裏で創業15年。手打ち生パスタと選び抜いたイタリアワインで、心に残る豊かな夜を演出します。
+          </p>
+          <div style="margin-top: 18px;">
+            <a href="reservation.html" class="btn-primary" style="padding: 10px 24px; font-size: 0.85rem;">Web予約はこちら</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-nav-title">Navigation</div>
+          <ul class="footer-nav-list">
+            <li><a href="index.html">ホーム (Home)</a></li>
+            <li><a href="menu.html">お料理・コース (Menu & Corso)</a></li>
+            <li><a href="wine.html">ワイン・ペアリング (Wine List)</a></li>
+            <li><a href="reservation.html">ご予約・店舗情報 (Reservation)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-nav-title">Shop Information</div>
+          <div class="footer-info-item">
+            <strong>住所</strong>
+            〒151-0064 東京都渋谷区上原1丁目XX-XX（代々木上原駅 南口より徒歩3分）
+          </div>
+          <div class="footer-info-item">
+            <strong>営業時間</strong>
+            ランチ 11:30 &sim; 14:30 (L.O. 14:00)<br>
+            ディナー 17:30 &sim; 22:30 (L.O. 21:30)<br>
+            定休日：火曜日・第2水曜日
+          </div>
+          <div class="footer-info-item">
+            <strong>お電話でのご予約・お問い合わせ</strong>
+            <span style="font-family:var(--font-it); font-size:1.3rem; color:var(--color-gold); font-weight:600;">03-XXXX-XXXX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2011-2026 Trattoria SOLE. All Rights Reserved.</span>
+        <span>Tokyo Yoyogi-Uehara &bull; Authentic Italian Restaurant</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reservation.js"></script>
+</body>
+</html>

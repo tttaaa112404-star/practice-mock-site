@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="都内・神宮前にある個人経営のブックカフェ「Café Lumière（カフェ ルミエール）」。本と珈琲が溶け合う、静かな午後。休日にゆったりとした読書時間をお過ごしください。">
+  <title>Café Lumière | 本と珈琲が溶け合う、静かな午後。</title>
+
+  <!-- Google Fonts: Noto Serif JP のみ読み込み（外部ライブラリ不使用） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- スタイルシート -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==========================================
+       ヘッダー・ナビゲーション
+       ========================================== -->
+  <header id="header" class="header">
+    <div class="header-container">
+      <a href="#hero" class="site-logo">
+        <span class="logo-en">Café Lumière</span>
+        <span class="logo-sub">Book & Coffee</span>
+      </a>
+
+      <!-- デスクトップ用ナビゲーション -->
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="#concept" class="nav-link">コンセプト</a></li>
+          <li><a href="#menu" class="nav-link">メニュー</a></li>
+          <li><a href="#info" class="nav-link">店舗情報</a></li>
+          <li><a href="#sns" class="nav-link">SNS</a></li>
+          <li><a href="#contact" class="nav-link nav-link-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+      <!-- モバイル用ハンバーガーメニューボタン -->
+      <button id="hamburgerBtn" class="hamburger-btn" aria-label="メニューを開く" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- モバイル用スライドメニュー -->
+    <nav id="mobileNav" class="mobile-nav" aria-label="モバイルナビゲーション">
+      <ul class="mobile-nav-list">
+        <li><a href="#hero" class="mobile-nav-link">トップ</a></li>
+        <li><a href="#concept" class="mobile-nav-link">コンセプト</a></li>
+        <li><a href="#menu" class="mobile-nav-link">人気メニュー</a></li>
+        <li><a href="#info" class="mobile-nav-link">店舗情報</a></li>
+        <li><a href="#sns" class="mobile-nav-link">公式SNS</a></li>
+        <li><a href="#contact" class="mobile-nav-link">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         1. ヒーローセクション
+         店舗の大きな画像とキャッチコピー
+         ========================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-wrapper">
+        <!-- 店舗の雰囲気を伝える背景画像（ブックカフェの温かな光と本棚） -->
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1920&q=80"
+          alt="Café Lumièreの店内の様子。落ち着いた照明と本棚、木の温もりがある空間" class="hero-bg-image">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-brand">Café Lumière</p>
+        <h1 class="hero-title"><span class="title-line">本と珈琲が溶け合う、</span><span class="title-line">静かな午後。</span></h1>
+        <p class="hero-subtext">日常の喧騒を離れ、心地よい静寂の中でページをめくる。<br>あなただけの贅沢な休日が、ここから始まります。</p>
+        <div class="hero-btn-wrap">
+          <a href="#concept" class="btn btn-hero">世界観を見る</a>
+          <a href="#contact" class="btn btn-hero-outline">お問い合わせ</a>
+        </div>
+      </div>
+
+      <!-- スクロール誘導インジケーター -->
+      <a href="#concept" class="scroll-indicator" aria-label="コンセプトセクションへスクロール">
+        <span class="scroll-text">Scroll</span>
+        <span class="scroll-bar"></span>
+      </a>
+    </section>
+
+
+    <!-- ==========================================
+         2. コンセプト紹介セクション
+         お店の想いを3〜4行のテキストで表現
+         ========================================== -->
+    <section id="concept" class="concept-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="heading-en">Concept</span>
+          <h2 class="heading-ja">想いと空間</h2>
+          <div class="heading-line"></div>
+        </div>
+
+        <div class="concept-content-grid">
+          <div class="concept-image-wrap fade-in-up">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80"
+              alt="本とコーヒーカップが置かれたテーブル" class="concept-image" loading="lazy">
+          </div>
+
+          <div class="concept-text-wrap fade-in-up delay-1">
+            <p class="concept-lead">「時間を忘れて、本の世界に浸る贅沢を。」</p>
+
+            <!-- 要件：お店の想いを3〜4行のテキストで表現 -->
+            <p class="concept-body">
+              扉を開ければ、ページをめくる静かな音と、深煎り珈琲の芳醇な香り。<br>
+              ここは、慌ただしく過ぎる日常の時計を少しだけ止めるための場所です。<br>
+              お気に入りの一冊と温かいカップを手に、誰にも邪魔されない穏やかな時間を。<br>
+              あなたの心に優しい灯りをともす、私だけの隠れ家へようこそ。
+            </p>
+
+            <div class="concept-features">
+              <div class="feature-item">
+                <span class="feature-num">01</span>
+                <span class="feature-title">静寂を大切にする空間</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-num">02</span>
+                <span class="feature-title">店主が厳選した約1,000冊の本</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-num">03</span>
+                <span class="feature-title">一杯ずつ丁寧に淹れる珈琲</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         3. 人気メニュー紹介セクション
+         看板メニュー3品（画像＋名前＋価格＋説明）
+         ========================================== -->
+    <section id="menu" class="menu-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="heading-en">Signature Menu</span>
+          <h2 class="heading-ja">人気メニュー</h2>
+          <div class="heading-line"></div>
+          <p class="heading-lead">読書のお供に寄り添う、こだわりの珈琲と手作りスイーツ。</p>
+        </div>
+
+        <div class="menu-grid">
+          <!-- メニュー1：ブレンドコーヒー（650円） -->
+          <article class="menu-card fade-in-up">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+                alt="ブレンドコーヒー" class="menu-img" loading="lazy">
+              <span class="menu-badge">看板メニュー</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-header">
+                <h3 class="menu-title">ブレンドコーヒー <span class="menu-price">650円 <span class="tax-note">(税込)</span></span>
+                </h3>
+              </div>
+              <p class="menu-desc">
+                注文を受けてから一杯ずつ丁寧にハンドドリップ。読書を邪魔しない、ほのかな苦味とまろやかなコクが心地よく続く当店自慢の深煎りブレンドです。
+              </p>
+            </div>
+          </article>
+
+          <!-- メニュー2：自家製チーズケーキ（580円） -->
+          <article class="menu-card fade-in-up delay-1">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+                alt="自家製チーズケーキ" class="menu-img" loading="lazy">
+              <span class="menu-badge">一番人気</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-header">
+                <h3 class="menu-title">自家製チーズケーキ <span class="menu-price">580円 <span class="tax-note">(税込)</span></span>
+                </h3>
+              </div>
+              <p class="menu-desc">
+                北海道産クリームチーズを贅沢に使用し、低温でじっくりと焼き上げました。濃厚で滑らかな舌触りと、控えめな甘さが珈琲との相性抜群です。
+              </p>
+            </div>
+          </article>
+
+          <!-- メニュー3：季節のフルーツタルト（720円） -->
+          <article class="menu-card fade-in-up delay-2">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+                alt="季節のフルーツタルト" class="menu-img" loading="lazy">
+              <span class="menu-badge">季節限定</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-header">
+                <h3 class="menu-title">季節のフルーツタルト <span class="menu-price">720円 <span
+                      class="tax-note">(税込)</span></span></h3>
+              </div>
+              <p class="menu-desc">
+                毎朝香ばしく焼き上げる自家製タルト生地に、バニラ香る特製カスタードと旬のみずみずしい果実を彩り豊かにあしらったパティシエ特製デザート。
+              </p>
+            </div>
+          </article>
+
+          <!-- メニュー4：ルミエールブランド（850円） -->
+          <article class="menu-card fade-in-up">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+                alt="ルミエールブランド" class="menu-img" loading="lazy">
+              <span class="menu-badge">当店オリジナル</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-header">
+                <h3 class="menu-title">ルミエールブランド <span class="menu-price">850円 <span class="tax-note">(税込)</span></span>
+                </h3>
+              </div>
+              <p class="menu-desc">
+                当店オリジナルの深煎りブレンド。芳醇なアロマと濃厚なコク、ビターチョコのような甘い余韻が静かに続く、特別な読書時間のための贅沢な一杯です。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         4. 店舗情報セクション
+         住所・営業時間・定休日
+         ========================================== -->
+    <section id="info" class="info-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="heading-en">Information</span>
+          <h2 class="heading-ja">店舗情報</h2>
+          <div class="heading-line"></div>
+          <p class="heading-lead">表参道・原宿の隠れ家。静かに読書を楽しめる落ち着いた空間です。</p>
+        </div>
+
+        <div class="info-card-wrap fade-in-up">
+          <div class="info-details">
+            <h3 class="info-shop-name">Café Lumière（カフェ ルミエール）</h3>
+
+            <dl class="info-list">
+              <!-- 住所 -->
+              <div class="info-row">
+                <dt class="info-term">住所</dt>
+                <dd class="info-desc">
+                  〒150-0001<br>
+                  東京都渋谷区神宮前1-2-3<br>
+                  <span class="sub-info">（明治神宮前駅 5番出口より徒歩3分 / 原宿駅 表参道口より徒歩6分）</span>
+                </dd>
+              </div>
+
+              <!-- 営業時間 -->
+              <div class="info-row">
+                <dt class="info-term">営業時間</dt>
+                <dd class="info-desc">
+                  <strong>10:00 - 21:00</strong><br>
+                  <span class="sub-info">（ラストオーダー：フード 20:00 / ドリンク 20:30）</span>
+                </dd>
+              </div>
+
+              <!-- 定休日 -->
+              <div class="info-row">
+                <dt class="info-term">定休日</dt>
+                <dd class="info-desc">
+                  <strong>火曜日</strong><br>
+                  <span class="sub-info">※祝日の場合は営業し、翌水曜日がお休みとなります</span>
+                </dd>
+              </div>
+
+              <!-- 補足情報 -->
+              <div class="info-row">
+                <dt class="info-term">設備・環境</dt>
+                <dd class="info-desc">
+                  座席数 20席（カウンター6席・テーブル14席）<br>
+                  全席禁煙 / Free Wi-Fi・読書灯・各席電源完備<br>
+                  <span class="sub-info">※静かな空間を保つため、通話や長時間のPCタイピング音はご遠慮いただいております</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- 店舗の雰囲気イメージ -->
+          <div class="info-image-box">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
+              alt="Café Lumièreの温かみのある読書席" class="info-img" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         5. SNSリンクセクション
+         Instagramへのリンクボタン
+         ========================================== -->
+    <section id="sns" class="sns-section section-padding">
+      <div class="container text-center">
+        <div class="sns-inner fade-in-up">
+          <span class="heading-en">Official Instagram</span>
+          <h2 class="sns-title">Instagram</h2>
+          <div class="heading-line"></div>
+
+          <p class="sns-text">
+            今週のおすすめ本や、季節の新作スイーツ、店内の静かな日常風景を投稿しています。<br>
+            ご来店の前にぜひご覧ください。
+          </p>
+
+          <!-- Instagramへのリンクボタン -->
+          <div class="sns-btn-wrap">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn-instagram"
+              aria-label="公式Instagramを開く（別ウィンドウ）">
+              <!-- インラインSVGアイコン（外部ライブラリ不使用） -->
+              <svg class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagramをフォローする</span>
+            </a>
+          </div>
+
+          <p class="sns-account">@cafelumiere_books</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         6. お問い合わせフォームセクション
+         名前・メールアドレス・本文の3項目
+         ========================================== -->
+    <section id="contact" class="contact-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="heading-en">Contact</span>
+          <h2 class="heading-ja">お問い合わせ</h2>
+          <div class="heading-line"></div>
+          <p class="heading-lead">
+            ご質問や席のご予約、取り置き等のご相談は下記フォームよりお気軽にご連絡ください。<br>
+            2営業日以内に担当者より返信いたします。
+          </p>
+        </div>
+
+        <div class="contact-card fade-in-up">
+          <form id="contactForm" class="contact-form" novalidate>
+            <!-- 1. お名前 -->
+            <div class="form-group">
+              <label for="name" class="form-label">
+                お名前 <span class="badge-required">必須</span>
+              </label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="例：山田 花子" required>
+              <span class="error-message" id="nameError"></span>
+            </div>
+
+            <!-- 2. メールアドレス -->
+            <div class="form-group">
+              <label for="email" class="form-label">
+                メールアドレス <span class="badge-required">必須</span>
+              </label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="例：hanako@example.com"
+                required>
+              <span class="error-message" id="emailError"></span>
+            </div>
+
+            <!-- 3. 本文 -->
+            <div class="form-group">
+              <label for="message" class="form-label">
+                本文 <span class="badge-required">必須</span>
+              </label>
+              <textarea id="message" name="message" rows="6" class="form-textarea" placeholder="お問い合わせ内容やご要望をご入力ください。"
+                required></textarea>
+              <span class="error-message" id="messageError"></span>
+            </div>
+
+            <!-- 送信ボタン -->
+            <div class="form-submit-wrap text-center">
+              <button type="submit" id="submitBtn" class="btn btn-submit">
+                <span>送信する</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- 送信完了メッセージ（初期非表示） -->
+          <div id="formSuccessMessage" class="form-success-box" style="display: none;">
+            <div class="success-icon-circle">✓</div>
+            <h3 class="success-title">お問い合わせを受け付けました</h3>
+            <p class="success-text">
+              メッセージをお送りいただきありがとうございます。<br>
+              内容を確認のうえ、担当者よりご連絡差し上げます。
+            </p>
+            <button type="button" id="formResetBtn" class="btn btn-reset">新しいメッセージを送る</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       フッター
+       ========================================== -->
+  <footer class="footer">
+    <div class="container text-center">
+      <div class="footer-brand">
+        <p class="footer-logo">Café Lumière</p>
+        <p class="footer-sub">Book & Coffee / 東京都渋谷区神宮前1-2-3</p>
+      </div>
+      <p class="copyright">&copy; 2026 Café Lumière. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- スクリプト（外部ライブラリ不使用） -->
+  <script src="script.js"></script>
+</body>
+
+</html>

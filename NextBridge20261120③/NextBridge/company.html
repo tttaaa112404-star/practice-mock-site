@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会社概要 | NextBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-navy: #1B2A4A;
+      --color-white: #FFFFFF;
+      --color-blue: #3B82F6;
+      --color-light-gray: #F8FAFC;
+      --color-gray-100: #F1F5F9;
+      --color-gray-200: #E2E8F0;
+      --color-gray-400: #94A3B8;
+      --color-gray-600: #475569;
+      --color-gray-800: #1E293B;
+      --font-jp: 'Noto Sans JP', sans-serif;
+      --font-en: 'Inter', sans-serif;
+      --transition: 0.3s ease;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-jp);
+      color: var(--color-gray-800);
+      background: var(--color-white);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===== FADE IN ANIMATION ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(27, 42, 74, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .header.scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: var(--font-en);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--color-blue);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      font-family: var(--font-jp);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--color-white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .nav-link.active {
+      color: var(--color-white);
+      background: rgba(59,130,246,0.2);
+    }
+
+    .header-cta {
+      font-family: var(--font-jp);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-white);
+      background: var(--color-blue);
+      padding: 9px 20px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      background: #2563EB;
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+
+    .hamburger:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hamburger-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .hamburger.open .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--color-navy);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 24px 20px;
+      gap: 4px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu .nav-link {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      display: block;
+    }
+
+    .mobile-menu .header-cta {
+      margin-top: 8px;
+      text-align: center;
+      display: block;
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      background: linear-gradient(135deg, #0F1D36 0%, var(--color-navy) 50%, #1E3A6E 100%);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(59,130,246,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .page-hero-label {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-blue);
+      margin-bottom: 16px;
+    }
+
+    .page-hero-title {
+      font-family: var(--font-jp);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .page-hero-sub {
+      font-family: var(--font-jp);
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 96px 24px;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--color-blue);
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.25);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-jp);
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 700;
+      color: var(--color-navy);
+      letter-spacing: -0.5px;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    .section-title-center {
+      text-align: center;
+    }
+
+    /* ===== CEO MESSAGE ===== */
+    .message-section {
+      background: var(--color-white);
+    }
+
+    .message-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .message-photo-wrap {
+      position: relative;
+    }
+
+    .message-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .message-photo-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--color-blue);
+      color: var(--color-white);
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+    }
+
+    .message-content {
+      padding-top: 8px;
+    }
+
+    .message-quote-title {
+      font-family: var(--font-jp);
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      color: var(--color-navy);
+      line-height: 1.5;
+      margin-bottom: 28px;
+      padding-left: 20px;
+      border-left: 4px solid var(--color-blue);
+    }
+
+    .message-text {
+      font-family: var(--font-jp);
+      font-size: 15px;
+      color: var(--color-gray-600);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .message-signature {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--color-gray-200);
+    }
+
+    .message-signature-role {
+      font-family: var(--font-jp);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-blue);
+      letter-spacing: 1px;
+    }
+
+    .message-signature-name {
+      font-family: var(--font-jp);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+
+    /* ===== COMPANY INFO TABLE ===== */
+    .info-section {
+      background: var(--color-light-gray);
+    }
+
+    .info-section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .info-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background: var(--color-white);
+    }
+
+    .info-table tr:nth-child(odd) td {
+      background: var(--color-white);
+    }
+
+    .info-table tr:nth-child(even) td {
+      background: #F0F6FF;
+    }
+
+    .info-table td {
+      padding: 20px 28px;
+      font-family: var(--font-jp);
+      font-size: 14.5px;
+      line-height: 1.7;
+      vertical-align: top;
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-table td:first-child {
+      font-weight: 700;
+      color: var(--color-navy);
+      white-space: nowrap;
+      width: 180px;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .info-table td:first-child::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 60%;
+      background: var(--color-blue);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .info-table td:last-child {
+      color: var(--color-gray-600);
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline-section {
+      background: var(--color-light-gray);
+      padding: 96px 24px;
+    }
+
+    .timeline-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--color-blue), rgba(59,130,246,0.2));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      margin-bottom: 48px;
+      align-items: start;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item.left .timeline-content {
+      grid-column: 1;
+      text-align: right;
+      padding-right: 36px;
+    }
+
+    .timeline-item.left .timeline-center {
+      grid-column: 2;
+    }
+
+    .timeline-item.left .timeline-empty {
+      grid-column: 3;
+    }
+
+    .timeline-item.right .timeline-empty {
+      grid-column: 1;
+    }
+
+    .timeline-item.right .timeline-center {
+      grid-column: 2;
+    }
+
+    .timeline-item.right .timeline-content {
+      grid-column: 3;
+      text-align: left;
+      padding-left: 36px;
+    }
+
+    .timeline-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--color-blue);
+      border: 4px solid var(--color-white);
+      box-shadow: 0 0 0 2px var(--color-blue);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .timeline-year {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-blue);
+      letter-spacing: 1px;
+      margin-top: 8px;
+      white-space: nowrap;
+    }
+
+    .timeline-content-box {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-gray-200);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+    .timeline-content-box:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .timeline-date {
+      font-family: var(--font-jp);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-blue);
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      font-family: var(--font-jp);
+      font-size: 14px;
+      color: var(--color-gray-600);
+      line-height: 1.75;
+    }
+
+    /* ===== ACCESS ===== */
+    .access-section {
+      background: var(--color-white);
+    }
+
+    .access-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .access-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .access-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .access-info-label {
+      font-family: var(--font-jp);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-blue);
+    }
+
+    .access-info-text {
+      font-family: var(--font-jp);
+      font-size: 15px;
+      color: var(--color-gray-800);
+      line-height: 1.7;
+    }
+
+    .access-map-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .access-map-wrap iframe {
+      display: block;
+      width: 100%;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #1E3A6E 100%);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta-title {
+      font-family: var(--font-jp);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .cta-sub {
+      font-family: var(--font-jp);
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 36px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-jp);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-navy);
+      background: var(--color-white);
+      padding: 16px 36px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .cta-btn:hover {
+      background: #EFF6FF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .cta-btn-arrow {
+      font-size: 18px;
+      transition: transform var(--transition);
+    }
+
+    .cta-btn:hover .cta-btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding: 64px 24px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .logo {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .footer-mission {
+      font-family: var(--font-jp);
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+    }
+
+    .footer-nav-title {
+      font-family: var(--font-jp);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .footer-nav-links a {
+      font-family: var(--font-jp);
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      transition: color var(--transition);
+    }
+
+    .footer-nav-links a:hover {
+      color: var(--color-white);
+    }
+
+    .footer-contact-title {
+      font-family: var(--font-jp);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-contact-item {
+      font-family: var(--font-jp);
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-copy {
+      font-family: var(--font-en);
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .message-grid {
+        grid-template-columns: 260px 1fr;
+        gap: 48px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .message-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .message-photo-wrap {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 50px 1fr;
+        grid-template-rows: auto;
+      }
+
+      .timeline-item.left .timeline-content,
+      .timeline-item.right .timeline-content {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        padding-left: 20px;
+        padding-right: 0;
+      }
+
+      .timeline-item.left .timeline-center,
+      .timeline-item.right .timeline-center {
+        grid-column: 1;
+        grid-row: 1;
+        align-items: flex-start;
+        padding-left: 10px;
+      }
+
+      .timeline-item.left .timeline-empty,
+      .timeline-item.right .timeline-empty {
+        display: none;
+      }
+
+      .access-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .info-table td:first-child {
+        width: 120px;
+        font-size: 13px;
+      }
+
+      .info-table td {
+        padding: 16px 16px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section {
+        padding: 72px 20px;
+      }
+
+      .timeline-section {
+        padding: 72px 20px;
+      }
+
+      .page-hero {
+        padding: 60px 20px;
+      }
+
+      .info-table td:first-child {
+        display: table-cell;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Next<span>Bridge</span></a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="index.html" class="nav-link">トップ</a>
+        <a href="service.html" class="nav-link">サービス</a>
+        <a href="company.html" class="nav-link active" aria-current="page">会社概要</a>
+        <a href="recruit.html" class="nav-link">採用情報</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+      </nav>
+      <a href="contact.html" class="header-cta">お問い合わせ</a>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="モバイルナビゲーション">
+      <a href="index.html" class="nav-link">トップ</a>
+      <a href="service.html" class="nav-link">サービス</a>
+      <a href="company.html" class="nav-link active" aria-current="page">会社概要</a>
+      <a href="recruit.html" class="nav-link">採用情報</a>
+      <a href="contact.html" class="nav-link">お問い合わせ</a>
+      <a href="contact.html" class="header-cta">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <p class="page-hero-label fade-in">Company</p>
+      <h1 class="page-hero-title fade-in">会社概要</h1>
+      <p class="page-hero-sub fade-in">テクノロジーで、ビジネスの架け橋をつくる。</p>
+    </div>
+  </section>
+
+  <!-- ===== CEO MESSAGE ===== -->
+  <section class="section message-section">
+    <div class="section-inner">
+      <div class="message-grid">
+        <div class="message-photo-wrap fade-in-left">
+          <img
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&fit=crop"
+            alt="代表取締役CEO 山田 拓也"
+            class="message-photo"
+            width="400"
+            height="400"
+            loading="lazy"
+          >
+          <div class="message-photo-badge">CEO &amp; Founder</div>
+        </div>
+        <div class="message-content fade-in-right">
+          <span class="section-tag">代表メッセージ</span>
+          <h2 class="message-quote-title">テクノロジーは、人と人をつなぐための道具である。</h2>
+          <p class="message-text">私たちが創業した2019年、多くの企業がデジタル化の必要性を感じながらも、その手段を持ちきれずにいました。複雑なシステム、高い導入コスト、使いこなせないツール——そのギャップを埋めることが、NextBridgeの原点です。</p>
+          <p class="message-text">BtoB SaaSという領域において、私たちが最も大切にしているのは「使われ続けること」です。導入して終わりではなく、お客様のビジネスが成長し続けるために、私たちも進化し続ける。その姿勢が、98.5%という継続率に表れていると自負しています。</p>
+          <p class="message-text">これからも、テクノロジーでビジネスの架け橋をつくり続けます。</p>
+          <div class="message-signature">
+            <span class="message-signature-role">代表取締役CEO</span>
+            <span class="message-signature-name">山田 拓也</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPANY INFO ===== -->
+  <section class="section info-section">
+    <div class="section-inner info-section-inner">
+      <div class="info-header fade-in">
+        <span class="section-tag">Company Profile</span>
+        <h2 class="section-title section-title-center">会社情報</h2>
+      </div>
+      <div class="fade-in">
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <td>社名</td>
+              <td>株式会社NextBridge（ネクストブリッジ）</td>
+            </tr>
+            <tr>
+              <td>所在地</td>
+              <td>〒150-0002 東京都渋谷区渋谷2-21-1 渋谷ヒカリエ11F</td>
+            </tr>
+            <tr>
+              <td>設立</td>
+              <td>2019年4月1日</td>
+            </tr>
+            <tr>
+              <td>資本金</td>
+              <td>4億8,000万円</td>
+            </tr>
+            <tr>
+              <td>代表者</td>
+              <td>代表取締役CEO 山田 拓也</td>
+            </tr>
+            <tr>
+              <td>従業員数</td>
+              <td>45名（2026年11月現在）</td>
+            </tr>
+            <tr>
+              <td>事業内容</td>
+              <td>BtoB SaaSの開発・販売・運用支援（BridgeCRM / BridgeFlow / BridgeAnalytics）</td>
+            </tr>
+            <tr>
+              <td>主要取引先</td>
+              <td>非公開（上場企業含む320社以上）</td>
+            </tr>
+            <tr>
+              <td>認証・受賞</td>
+              <td>ISO 27001認証取得、ITreview Grid Award 2026 Leader受賞</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE ===== -->
+  <section class="timeline-section">
+    <div class="section-inner">
+      <div class="timeline-header fade-in">
+        <span class="section-tag">History</span>
+        <h2 class="section-title section-title-center">沿革</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item left fade-in">
+          <div class="timeline-content">
+            <div class="timeline-content-box">
+              <p class="timeline-date">2019年4月</p>
+              <p class="timeline-desc">株式会社NextBridgeを東京都渋谷区にて設立。シードラウンドで1.5億円を調達。</p>
+            </div>
+          </div>
+          <div class="timeline-center">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2019</span>
+          </div>
+          <div class="timeline-empty"></div>
+        </div>
+
+        <div class="timeline-item right fade-in">
+          <div class="timeline-empty"></div>
+          <div class="timeline-center">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2020</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-content-box">
+              <p class="timeline-date">2020年6月</p>
+              <p class="timeline-desc">BridgeCRMをリリース。ローンチ3ヶ月で50社が導入。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item left fade-in">
+          <div class="timeline-content">
+            <div class="timeline-content-box">
+              <p class="timeline-date">2021年11月</p>
+              <p class="timeline-desc">シリーズAラウンドで6億円の調達完了。BridgeFlowのベータ版を公開。</p>
+            </div>
+          </div>
+          <div class="timeline-center">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2021</span>
+          </div>
+          <div class="timeline-empty"></div>
+        </div>
+
+        <div class="timeline-item right fade-in">
+          <div class="timeline-empty"></div>
+          <div class="timeline-center">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2023</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-content-box">
+              <p class="timeline-date">2023年3月</p>
+              <p class="timeline-desc">BridgeAnalyticsをリリース。3プロダクト体制が整う。導入企業数が200社を突破。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item left fade-in">
+          <div class="timeline-content">
+            <div class="timeline-content-box">
+              <p class="timeline-date">2026年10月</p>
+              <p class="timeline-desc">シリーズBラウンドで15億円の調達完了。導入企業数320社超。さらなる機能拡充と海外展開を視野に。</p>
+            </div>
+          </div>
+          <div class="timeline-center">
+            <div class="timeline-dot"></div>
+            <span class="timeline-year">2026</span>
+          </div>
+          <div class="timeline-empty"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACCESS ===== -->
+  <section class="section access-section">
+    <div class="section-inner">
+      <div class="access-header fade-in">
+        <span class="section-tag">Access</span>
+        <h2 class="section-title section-title-center">アクセス</h2>
+      </div>
+      <div class="access-grid">
+        <div class="access-info fade-in-left">
+          <div class="access-info-item">
+            <span class="access-info-label">所在地</span>
+            <p class="access-info-text">〒150-0002<br>東京都渋谷区渋谷2-21-1<br>渋谷ヒカリエ11F</p>
+          </div>
+          <div class="access-info-item">
+            <span class="access-info-label">交通</span>
+            <p class="access-info-text">渋谷駅（JR・東急・東京メトロ各線）<br>東口より徒歩3分</p>
+          </div>
+          <div class="access-info-item">
+            <span class="access-info-label">営業時間</span>
+            <p class="access-info-text">月曜日〜金曜日<br>10:00 〜 18:00</p>
+          </div>
+        </div>
+        <div class="access-map-wrap fade-in-right">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.4697892680847!2d139.70213!3d35.65895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188ca20c714c7d%3A0x3e39b03e3e3e3e3e!2z5riL6LC35E2a5LqL!5e0!3m2!1sja!2sjp!4v1700000000000"
+            width="100%"
+            height="400"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            title="株式会社NextBridge 地図"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="cta-inner fade-in">
+      <h2 class="cta-title">NextBridgeで、一緒に挑戦しませんか？</h2>
+      <p class="cta-sub">私たちのチームに加わり、テクノロジーでビジネスの架け橋をつくる仕事を。</p>
+      <a href="recruit.html" class="cta-btn">
+        採用情報を見る
+        <span class="cta-btn-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Next<span>Bridge</span></a>
+          <p class="footer-mission">テクノロジーでビジネスの架け橋をつくる。<br>BtoB SaaSで、すべての企業の成長を支援します。</p>
+        </div>
+        <div class="footer-nav">
+          <p class="footer-nav-title">Navigation</p>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="service.html">サービス</a></li>
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="recruit.html">採用情報</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <p class="footer-contact-title">Contact</p>
+          <div class="footer-contact-info">
+            <p class="footer-contact-item">〒150-0002<br>東京都渋谷区渋谷2-21-1<br>渋谷ヒカリエ11F</p>
+            <p class="footer-contact-item">Tel: 03-1234-5678</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">Copyright &copy; 2026 NextBridge, Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== HEADER SCROLL =====
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 10) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ===== HAMBURGER MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', function() {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ===== INTERSECTION OBSERVER (FADE IN) =====
+    var fadeTargets = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+
+    var observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -48px 0px'
+    };
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    fadeTargets.forEach(function(el) {
+      observer.observe(el);
+    });
+
+    // Stagger timeline items
+    var timelineItems = document.querySelectorAll('.timeline-item');
+    timelineItems.forEach(function(item, index) {
+      item.style.transitionDelay = (index * 0.12) + 's';
+    });
+  </script>
+
+</body>
+</html>

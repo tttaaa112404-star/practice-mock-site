@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>採用情報 | NextBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS Variables ===== */
+    :root {
+      --color-navy: #1B2A4A;
+      --color-white: #FFFFFF;
+      --color-blue: #3B82F6;
+      --color-light-gray: #F8FAFC;
+      --color-gray-100: #F1F5F9;
+      --color-gray-200: #E2E8F0;
+      --color-gray-400: #94A3B8;
+      --color-gray-600: #475569;
+      --color-gray-800: #1E293B;
+      --font-ja: 'Noto Sans JP', sans-serif;
+      --font-en: 'Inter', sans-serif;
+      --transition: 0.3s ease;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.13);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --max-width: 1100px;
+    }
+
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ja);
+      color: var(--color-gray-800);
+      background: var(--color-white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ===== Utility ===== */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-family: var(--font-en);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--color-gray-600);
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 2px solid transparent;
+      font-family: var(--font-ja);
+    }
+
+    .btn-primary {
+      background: var(--color-blue);
+      color: var(--color-white);
+    }
+
+    .btn-primary:hover {
+      background: #2563EB;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-white);
+      border-color: var(--color-white);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-white);
+      color: var(--color-navy);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Fade-in animation ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== Header ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--color-white);
+      box-shadow: var(--shadow-sm);
+      height: 68px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .header-logo {
+      font-family: var(--font-en);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      letter-spacing: -0.5px;
+    }
+
+    .header-logo span {
+      color: var(--color-blue);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .header-nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-gray-600);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .header-nav a:hover {
+      color: var(--color-navy);
+    }
+
+    .header-nav a.active {
+      color: var(--color-blue);
+      font-weight: 700;
+    }
+
+    .header-nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-blue);
+      border-radius: 2px;
+    }
+
+    .header-cta .btn {
+      padding: 10px 22px;
+      font-size: 0.875rem;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-navy);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: var(--color-white);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-gray-800);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-gray-200);
+      transition: color var(--transition);
+    }
+
+    .mobile-nav a.active {
+      color: var(--color-blue);
+      font-weight: 700;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--color-blue);
+    }
+
+    .mobile-nav .btn {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #2d4278 60%, #1e3a6e 100%);
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 80px 24px;
+      gap: 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 520px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(59,130,246,0.2);
+      color: #93C5FD;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      font-family: var(--font-en);
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1.35;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #CBD5E1;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .hero-image {
+      flex: 1;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.05;
+      background: var(--color-blue);
+    }
+
+    .hero-bg-circle-1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      right: -100px;
+    }
+
+    .hero-bg-circle-2 {
+      width: 200px;
+      height: 200px;
+      bottom: -50px;
+      left: 20%;
+    }
+
+    /* ===== Message Section ===== */
+    .message-section {
+      padding: 96px 24px;
+      background: var(--color-white);
+    }
+
+    .message-lead {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 64px;
+      font-size: 1.05rem;
+      color: var(--color-gray-600);
+      line-height: 1.9;
+    }
+
+    .culture-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .culture-card {
+      background: var(--color-light-gray);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid var(--color-gray-200);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .culture-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .culture-card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .culture-card-title {
+      font-family: var(--font-en);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 6px;
+    }
+
+    .culture-card-title-ja {
+      font-size: 0.85rem;
+      color: var(--color-blue);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .culture-card-desc {
+      font-size: 0.9rem;
+      color: var(--color-gray-600);
+      line-height: 1.8;
+    }
+
+    /* ===== Jobs Section ===== */
+    .jobs-section {
+      padding: 96px 24px;
+      background: var(--color-light-gray);
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-gray-600);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-ja);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--color-gray-100);
+      color: var(--color-navy);
+    }
+
+    .tab-btn.active {
+      background: var(--color-blue);
+      color: var(--color-white);
+      box-shadow: 0 2px 10px rgba(59,130,246,0.3);
+    }
+
+    .tab-panels {
+      position: relative;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .job-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .job-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .job-title-badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.1);
+      color: var(--color-blue);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .job-section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--font-en);
+      margin-bottom: 10px;
+      margin-top: 28px;
+    }
+
+    .job-description {
+      font-size: 0.95rem;
+      color: var(--color-gray-600);
+      line-height: 1.8;
+    }
+
+    .job-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .job-skill-tag {
+      background: var(--color-gray-100);
+      color: var(--color-gray-800);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--color-gray-200);
+    }
+
+    .job-benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .job-benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--color-gray-700);
+    }
+
+    .job-benefit-item::before {
+      content: '✓';
+      color: var(--color-blue);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .job-salary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--color-navy), #2d4278);
+      color: var(--color-white);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+    }
+
+    /* ===== Interview Section ===== */
+    .interview-section {
+      padding: 96px 24px;
+      background: var(--color-light-gray);
+    }
+
+    .interview-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .interview-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .interview-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .interview-card-header {
+      background: linear-gradient(135deg, var(--color-navy), #2d4278);
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .interview-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .interview-meta-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 4px;
+    }
+
+    .interview-meta-role {
+      font-size: 0.82rem;
+      color: #93C5FD;
+      font-weight: 500;
+    }
+
+    .interview-body {
+      padding: 32px;
+    }
+
+    .interview-qa {
+      margin-bottom: 24px;
+    }
+
+    .interview-qa:last-child {
+      margin-bottom: 0;
+    }
+
+    .interview-question {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-blue);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .interview-question::before {
+      content: 'Q.';
+      font-family: var(--font-en);
+    }
+
+    .interview-answer {
+      font-size: 0.92rem;
+      color: var(--color-gray-600);
+      line-height: 1.8;
+      border-left: 3px solid var(--color-gray-200);
+      padding-left: 14px;
+    }
+
+    /* ===== Flow Section ===== */
+    .flow-section {
+      padding: 96px 24px;
+      background: var(--color-white);
+    }
+
+    .flow-steps {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+    }
+
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding: 0 16px;
+    }
+
+    .flow-step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--color-blue);
+      color: var(--color-white);
+      font-family: var(--font-en);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 auto 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-step-connector {
+      position: absolute;
+      top: 28px;
+      left: calc(50% + 28px);
+      right: calc(-50% + 28px);
+      height: 2px;
+      background: linear-gradient(to right, var(--color-blue), var(--color-blue));
+      background-size: 8px 2px;
+      background-repeat: repeat-x;
+    }
+
+    .flow-step:last-child .flow-step-connector {
+      display: none;
+    }
+
+    .flow-step-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-navy);
+      margin-bottom: 8px;
+    }
+
+    .flow-step-desc {
+      font-size: 0.82rem;
+      color: var(--color-gray-600);
+      line-height: 1.6;
+    }
+
+    .flow-duration {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.9rem;
+      color: var(--color-gray-600);
+      background: var(--color-light-gray);
+      display: inline-block;
+      padding: 10px 28px;
+      border-radius: 50px;
+      border: 1px solid var(--color-gray-200);
+    }
+
+    .flow-duration-wrapper {
+      text-align: center;
+      margin-top: 36px;
+    }
+
+    /* ===== CTA Section ===== */
+    .cta-section {
+      padding: 96px 24px;
+      background: linear-gradient(135deg, var(--color-navy) 0%, #2d4278 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(59,130,246,0.1) 0%, transparent 40%);
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 16px;
+    }
+
+    .cta-subtitle {
+      font-size: 1rem;
+      color: #CBD5E1;
+      margin-bottom: 40px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta-primary {
+      background: var(--color-blue);
+      color: var(--color-white);
+      border-radius: 50px;
+      padding: 16px 36px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all var(--transition);
+      display: inline-block;
+      border: 2px solid var(--color-blue);
+      font-family: var(--font-ja);
+    }
+
+    .btn-cta-primary:hover {
+      background: #2563EB;
+      border-color: #2563EB;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(59,130,246,0.5);
+    }
+
+    .btn-cta-outline {
+      background: transparent;
+      color: var(--color-white);
+      border-radius: 50px;
+      padding: 16px 36px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all var(--transition);
+      display: inline-block;
+      border: 2px solid rgba(255,255,255,0.5);
+      font-family: var(--font-ja);
+    }
+
+    .btn-cta-outline:hover {
+      background: var(--color-white);
+      color: var(--color-navy);
+      border-color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--color-navy);
+      color: #94A3B8;
+      padding: 64px 24px 32px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-en);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand-name span {
+      color: var(--color-blue);
+    }
+
+    .footer-brand-desc {
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .footer-col-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-white);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--font-en);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      color: #94A3B8;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-white);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-nav {
+        display: none;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        padding: 60px 24px;
+        text-align: center;
+      }
+
+      .hero-image {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .hero-image img {
+        height: 240px;
+      }
+
+      .culture-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .interview-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .job-card {
+        padding: 28px 20px;
+      }
+
+      .flow-steps {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .flow-step {
+        width: 100%;
+        max-width: 320px;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 20px;
+        padding: 0;
+      }
+
+      .flow-step-number {
+        margin: 0;
+        flex-shrink: 0;
+      }
+
+      .flow-step-connector {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .tab-btn {
+        font-size: 0.82rem;
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.6rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .cta-title {
+        font-size: 1.5rem;
+      }
+
+      .job-benefits {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">Next<span>Bridge</span></a>
+      <nav class="header-nav">
+        <a href="index.html">トップ</a>
+        <a href="service.html">サービス</a>
+        <a href="company.html">会社概要</a>
+        <a href="recruit.html" class="active">採用情報</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+      <div class="header-cta">
+        <a href="contact.html" class="btn btn-primary">お問い合わせ</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="メニュー">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">トップ</a>
+    <a href="service.html">サービス</a>
+    <a href="company.html">会社概要</a>
+    <a href="recruit.html" class="active">採用情報</a>
+    <a href="contact.html">お問い合わせ</a>
+    <a href="contact.html" class="btn btn-primary">お問い合わせ</a>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-bg-circle hero-bg-circle-1"></div>
+    <div class="hero-bg-circle hero-bg-circle-2"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-label">Recruit</div>
+        <h1 class="hero-title">一緒に未来を<br>架けませんか。</h1>
+        <p class="hero-subtitle">NextBridgeは、テクノロジーでビジネスの架け橋をつくる仲間を探しています。</p>
+        <div>
+          <a href="contact.html" class="btn btn-primary">エントリーする</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&fit=crop" alt="NextBridgeのオフィス風景" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Recruit Message ===== -->
+  <section class="message-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Our Culture</h2>
+        <p class="section-subtitle">私たちが大切にしていること</p>
+      </div>
+      <p class="message-lead fade-in">
+        私たちは、プロダクトを通じて社会を変えたいと考えるエンジニア・デザイナー・ビジネス職を募集しています。フラットな組織文化と、裁量の大きい環境で、一緒に成長しましょう。
+      </p>
+      <div class="culture-cards">
+        <div class="culture-card fade-in fade-in-delay-1">
+          <div class="culture-card-icon">🎯</div>
+          <div class="culture-card-title">Ownership</div>
+          <div class="culture-card-title-ja">オーナーシップ</div>
+          <p class="culture-card-desc">プロダクトへの責任と誇りを持ち、自ら判断して動ける人材を育てます。</p>
+        </div>
+        <div class="culture-card fade-in fade-in-delay-2">
+          <div class="culture-card-icon">🌱</div>
+          <div class="culture-card-title">Growth</div>
+          <div class="culture-card-title-ja">成長</div>
+          <p class="culture-card-desc">学習・成長を奨励し、書籍購入補助・カンファレンス参加支援など充実した制度があります。</p>
+        </div>
+        <div class="culture-card fade-in fade-in-delay-3">
+          <div class="culture-card-icon">🤝</div>
+          <div class="culture-card-title">Collaboration</div>
+          <div class="culture-card-title-ja">協働</div>
+          <p class="culture-card-desc">チームの多様性を大切に、心理的安全性の高い環境で議論します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Jobs Section ===== -->
+  <section class="jobs-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Open Positions</h2>
+        <p class="section-subtitle">募集職種</p>
+      </div>
+
+      <!-- Tab Nav -->
+      <div class="tab-nav fade-in" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="frontend">フロントエンド</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="backend">バックエンド</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="cs">カスタマーサクセス</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="designer">デザイナー</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="tab-panels fade-in">
+
+        <!-- Frontend -->
+        <div class="tab-panel active" id="tab-frontend">
+          <div class="job-card">
+            <h3 class="job-title">
+              フロントエンドエンジニア
+              <span class="job-title-badge">Engineer</span>
+            </h3>
+            <p class="job-section-label">仕事内容</p>
+            <p class="job-description">BridgeCRM / BridgeFlow / BridgeAnalyticsのフロントエンド開発をリードします。ユーザビリティを最優先に、パフォーマンスと保守性の高いUIを設計・実装します。</p>
+
+            <p class="job-section-label">必須スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">TypeScript</span>
+              <span class="job-skill-tag">React（3年以上）</span>
+              <span class="job-skill-tag">Next.js実務経験</span>
+              <span class="job-skill-tag">UI/UX基礎知識</span>
+            </div>
+
+            <p class="job-section-label">歓迎スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">Figmaを使ったデザイン協業</span>
+              <span class="job-skill-tag">パフォーマンスチューニング</span>
+              <span class="job-skill-tag">GraphQL</span>
+            </div>
+
+            <p class="job-section-label">待遇・条件</p>
+            <div class="job-salary">年収 560〜900万円</div>
+            <div class="job-benefits">
+              <div class="job-benefit-item">フレックスタイム制</div>
+              <div class="job-benefit-item">週2日リモート可</div>
+              <div class="job-benefit-item">書籍・研修費全額補助</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="tab-panel" id="tab-backend">
+          <div class="job-card">
+            <h3 class="job-title">
+              バックエンドエンジニア
+              <span class="job-title-badge">Engineer</span>
+            </h3>
+            <p class="job-section-label">仕事内容</p>
+            <p class="job-description">Go / Node.jsを用いたAPIサーバー・マイクロサービスの設計・開発・運用を担当。大規模データを扱うBridgeAnalyticsのデータパイプライン構築にも関わります。</p>
+
+            <p class="job-section-label">必須スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">Go または Node.js（3年以上）</span>
+              <span class="job-skill-tag">REST API設計</span>
+              <span class="job-skill-tag">PostgreSQL</span>
+              <span class="job-skill-tag">MySQL</span>
+            </div>
+
+            <p class="job-section-label">歓迎スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">Kubernetes</span>
+              <span class="job-skill-tag">AWS</span>
+              <span class="job-skill-tag">DDD・クリーンアーキテクチャ</span>
+              <span class="job-skill-tag">データエンジニアリング</span>
+            </div>
+
+            <p class="job-section-label">待遇・条件</p>
+            <div class="job-salary">年収 580〜950万円</div>
+            <div class="job-benefits">
+              <div class="job-benefit-item">フレックスタイム制</div>
+              <div class="job-benefit-item">週2日リモート可</div>
+              <div class="job-benefit-item">書籍・研修費全額補助</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Success -->
+        <div class="tab-panel" id="tab-cs">
+          <div class="job-card">
+            <h3 class="job-title">
+              カスタマーサクセス
+              <span class="job-title-badge">Business</span>
+            </h3>
+            <p class="job-section-label">仕事内容</p>
+            <p class="job-description">導入後のお客様に伴走し、プロダクトの定着・活用度向上をサポート。顧客課題をプロダクトチームにフィードバックし、継続率98.5%を維持・向上させる鍵を担います。</p>
+
+            <p class="job-section-label">必須スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">SaaS企業でのCS/営業経験（2年以上）</span>
+              <span class="job-skill-tag">ヒアリング・提案力</span>
+              <span class="job-skill-tag">Excel / Googleスプレッドシート</span>
+            </div>
+
+            <p class="job-section-label">歓迎スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">SQL基礎知識</span>
+              <span class="job-skill-tag">CRM/BPMツールの実務経験</span>
+              <span class="job-skill-tag">英語コミュニケーション</span>
+            </div>
+
+            <p class="job-section-label">待遇・条件</p>
+            <div class="job-salary">年収 440〜700万円</div>
+            <div class="job-benefits">
+              <div class="job-benefit-item">フレックスタイム制</div>
+              <div class="job-benefit-item">週1〜2日リモート可</div>
+              <div class="job-benefit-item">成果連動型インセンティブ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Designer -->
+        <div class="tab-panel" id="tab-designer">
+          <div class="job-card">
+            <h3 class="job-title">
+              UIUXデザイナー
+              <span class="job-title-badge">Design</span>
+            </h3>
+            <p class="job-section-label">仕事内容</p>
+            <p class="job-description">3つのプロダクトのUI/UX設計を担当。ユーザーリサーチから情報設計、プロトタイプ制作、エンジニアへのデザイン仕様の受け渡しまで一気通貫で行います。</p>
+
+            <p class="job-section-label">必須スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">Figma（2年以上）</span>
+              <span class="job-skill-tag">BtoBプロダクトのUI設計経験</span>
+              <span class="job-skill-tag">デザインシステムの構築・運用</span>
+            </div>
+
+            <p class="job-section-label">歓迎スキル</p>
+            <div class="job-skills">
+              <span class="job-skill-tag">ユーザーインタビュー</span>
+              <span class="job-skill-tag">ユーザビリティテスト</span>
+              <span class="job-skill-tag">フロントエンド基礎（HTML/CSS）</span>
+              <span class="job-skill-tag">アクセシビリティ</span>
+            </div>
+
+            <p class="job-section-label">待遇・条件</p>
+            <div class="job-salary">年収 500〜820万円</div>
+            <div class="job-benefits">
+              <div class="job-benefit-item">フレックスタイム制</div>
+              <div class="job-benefit-item">週2日リモート可</div>
+              <div class="job-benefit-item">デザインツール費用全額負担</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Interview Section ===== -->
+  <section class="interview-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Employee Voice</h2>
+        <p class="section-subtitle">社員の声</p>
+      </div>
+      <div class="interview-cards">
+
+        <!-- Interview 1 -->
+        <div class="interview-card fade-in fade-in-delay-1">
+          <div class="interview-card-header">
+            <img class="interview-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&fit=crop" alt="中川 優" loading="lazy" />
+            <div class="interview-meta">
+              <div class="interview-meta-name">中川 優（27歳）</div>
+              <div class="interview-meta-role">フロントエンドエンジニア / 2022年入社</div>
+            </div>
+          </div>
+          <div class="interview-body">
+            <div class="interview-qa">
+              <div class="interview-question">NextBridgeに入社を決めた理由は？</div>
+              <p class="interview-answer">「面接で感じた、フラットさとスピード感です。技術的な話を対等にできて、入社後にやりたいことを実現できる環境だと感じました。実際、入社3ヶ月でメインプロダクトのアーキテクチャ改善を任せてもらいました。」</p>
+            </div>
+            <div class="interview-qa">
+              <div class="interview-question">仕事のやりがいは？</div>
+              <p class="interview-answer">「自分が書いたコードが320社のお客様の業務を直接動かしているという実感です。バグレポートも、機能リクエストも全部自分ごとになります。」</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interview 2 -->
+        <div class="interview-card fade-in fade-in-delay-2">
+          <div class="interview-card-header">
+            <img class="interview-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&fit=crop" alt="松本 美咲" loading="lazy" />
+            <div class="interview-meta">
+              <div class="interview-meta-name">松本 美咲（31歳）</div>
+              <div class="interview-meta-role">カスタマーサクセス / 2021年入社</div>
+            </div>
+          </div>
+          <div class="interview-body">
+            <div class="interview-qa">
+              <div class="interview-question">仕事の面白さを教えてください。</div>
+              <p class="interview-answer">「お客様の『使いこなせない』が、『もうこれなしでは業務できない』に変わる瞬間が一番嬉しいです。CSは単なるサポートではなく、お客様の成功を一緒に設計する役割だと思っています。」</p>
+            </div>
+            <div class="interview-qa">
+              <div class="interview-question">社内の雰囲気は？</div>
+              <p class="interview-answer">「とにかく風通しが良いです。エンジニアもCSもデザイナーも、みんな同じ目線でプロダクトを語れる。珍しい会社だと思います。」</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Flow Section ===== -->
+  <section class="flow-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Selection Flow</h2>
+        <p class="section-subtitle">応募フロー</p>
+      </div>
+      <div class="flow-steps fade-in">
+        <div class="flow-step">
+          <div class="flow-step-number">1</div>
+          <div class="flow-step-connector"></div>
+          <div class="flow-step-title">書類選考</div>
+          <div class="flow-step-desc">職務経歴書・ポートフォリオをご提出ください</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-number">2</div>
+          <div class="flow-step-connector"></div>
+          <div class="flow-step-title">一次面接</div>
+          <div class="flow-step-desc">オンラインで実施（約60分）</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-number">3</div>
+          <div class="flow-step-connector"></div>
+          <div class="flow-step-title">二次面接</div>
+          <div class="flow-step-desc">対面またはオンラインで実施</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-number">4</div>
+          <div class="flow-step-title">内定・オファー面談</div>
+          <div class="flow-step-desc">条件のすり合わせを行います</div>
+        </div>
+      </div>
+      <div class="flow-duration-wrapper fade-in">
+        <span class="flow-duration">⏱ 選考開始から内定まで 2〜3週間程度</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA Section ===== -->
+  <section class="cta-section">
+    <div class="cta-bg-pattern"></div>
+    <div class="container cta-content">
+      <div class="fade-in">
+        <h2 class="cta-title">まずは話を聞きに来てください。</h2>
+        <p class="cta-subtitle">ご質問やご不明な点はお気軽にお問い合わせください。カジュアルな面談も随時受け付けています。</p>
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn-cta-primary">エントリーする</a>
+          <a href="contact.html" class="btn-cta-outline">カジュアル面談を申し込む</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brand-name">Next<span>Bridge</span></div>
+          <p class="footer-brand-desc">テクノロジーでビジネスの架け橋をつくる。<br>私たちはSaaSプロダクトを通じて、企業の成長を支援します。</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="recruit.html">採用情報</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Service</div>
+          <ul class="footer-links">
+            <li><a href="service.html">サービス一覧</a></li>
+            <li><a href="service.html">BridgeCRM</a></li>
+            <li><a href="service.html">BridgeFlow</a></li>
+            <li><a href="service.html">BridgeAnalytics</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="contact.html">資料請求</a></li>
+            <li><a href="contact.html">採用エントリー</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NextBridge, Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    // ===== Hamburger Menu =====
+    var hamburger = document.getElementById('hamburger');
+    var mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', function () {
+      var isOpen = hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close mobile nav on link click
+    var mobileLinks = mobileNav.querySelectorAll('a');
+    mobileLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ===== Tab UI =====
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    var tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetTab = btn.getAttribute('data-tab');
+
+        // Update buttons
+        tabBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        // Update panels
+        tabPanels.forEach(function (panel) {
+          panel.classList.remove('active');
+        });
+        var targetPanel = document.getElementById('tab-' + targetTab);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      });
+    });
+
+    // ===== IntersectionObserver Fade-in =====
+    var fadeEls = document.querySelectorAll('.fade-in');
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    fadeEls.forEach(function (el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

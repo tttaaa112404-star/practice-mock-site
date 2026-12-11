@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サービス | 株式会社NextBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-navy: #1B2A4A;
+      --color-white: #FFFFFF;
+      --color-blue: #3B82F6;
+      --color-light-gray: #F8FAFC;
+      --color-gray: #64748B;
+      --color-border: #E2E8F0;
+      --color-navy-dark: #111827;
+      --font-jp: 'Noto Sans JP', sans-serif;
+      --font-en: 'Inter', sans-serif;
+      --transition: all 0.3s ease;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.13);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-jp);
+      color: var(--color-navy);
+      background: var(--color-white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== UTILITY ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--color-blue);
+      background: rgba(59,130,246,0.09);
+      border: 1px solid rgba(59,130,246,0.22);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
+    .fade-in-delay-6 { transition-delay: 0.6s; }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(27,42,74,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .header-logo {
+      font-family: var(--font-en);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-white);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .header-logo span {
+      color: var(--color-blue);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .header-nav a {
+      font-family: var(--font-jp);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--color-blue);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--color-white);
+    }
+
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-nav a.active {
+      color: var(--color-white);
+    }
+
+    .header-nav a.active::after {
+      width: 100%;
+    }
+
+    .header-cta {
+      background: var(--color-blue);
+      color: var(--color-white);
+      font-family: var(--font-jp);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      background: #2563EB;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: rgba(27,42,74,0.99);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 999;
+      padding: 20px 24px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: var(--transition);
+    }
+
+    .mobile-menu a:hover, .mobile-menu a.active {
+      color: var(--color-white);
+    }
+
+    .mobile-menu .mobile-cta {
+      margin-top: 12px;
+      background: var(--color-blue);
+      color: var(--color-white);
+      border-radius: 6px;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #0F1E3A 60%, #162242 100%);
+      padding: 80px 24px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(59,130,246,0.14) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .page-hero-eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--color-blue);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 16px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .page-hero p {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      color: rgba(255,255,255,0.72);
+      max-width: 560px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ===== PRODUCT SECTION ===== */
+    .product-section {
+      padding: 100px 0;
+    }
+
+    .product-section.alt-bg {
+      background: var(--color-light-gray);
+    }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .product-layout.reverse {
+      direction: rtl;
+    }
+
+    .product-layout.reverse .product-info,
+    .product-layout.reverse .product-image-wrap {
+      direction: ltr;
+    }
+
+    .product-info {}
+
+    .product-tag {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--color-blue);
+      background: rgba(59,130,246,0.09);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      font-family: var(--font-en);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--color-navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .product-catch {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 16px;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      color: var(--color-gray);
+      line-height: 1.85;
+      margin-bottom: 32px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      margin-bottom: 40px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--color-navy);
+      font-weight: 500;
+    }
+
+    .feature-item .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feature-item .icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .product-image-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/3;
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .product-image-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ===== PRICING CARDS ===== */
+    .pricing-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pricing-card {
+      background: var(--color-white);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 22px 20px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .product-section.alt-bg .pricing-card {
+      background: var(--color-white);
+    }
+
+    .pricing-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--color-blue);
+      border-width: 2px;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.08), var(--shadow-md);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-blue);
+      color: var(--color-white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-gray);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .plan-price {
+      font-family: var(--font-en);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+
+    .plan-price span {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--color-gray);
+      font-family: var(--font-jp);
+    }
+
+    .plan-users {
+      font-size: 0.78rem;
+      color: var(--color-gray);
+      margin-bottom: 14px;
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: 14px;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .plan-features li {
+      font-size: 0.8rem;
+      color: var(--color-navy);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.4;
+    }
+
+    .plan-features li::before {
+      content: '✓';
+      color: var(--color-blue);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ===== INTRO STEP ===== */
+    .intro-steps {
+      padding: 100px 0;
+      background: var(--color-light-gray);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-heading p {
+      font-size: 1rem;
+      color: var(--color-gray);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(12.5% + 24px);
+      right: calc(12.5% + 24px);
+      height: 2px;
+      background: linear-gradient(to right, var(--color-blue), rgba(59,130,246,0.3));
+      z-index: 0;
+    }
+
+    .step-item {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number-wrap {
+      width: 72px;
+      height: 72px;
+      background: var(--color-navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(27,42,74,0.25);
+    }
+
+    .step-number-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(59,130,246,0.3);
+    }
+
+    .step-number {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-blue);
+      letter-spacing: 0.05em;
+      display: block;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .step-num-big {
+      font-family: var(--font-en);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--color-gray);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .step-duration {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-blue);
+      background: rgba(59,130,246,0.09);
+      border: 1px solid rgba(59,130,246,0.2);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section {
+      padding: 100px 0;
+      background: var(--color-white);
+    }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-item.open {
+      border-color: var(--color-blue);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.07);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      cursor: pointer;
+      background: var(--color-white);
+      transition: var(--transition);
+      user-select: none;
+      gap: 16px;
+    }
+
+    .faq-question:hover {
+      background: var(--color-light-gray);
+    }
+
+    .faq-q-label {
+      font-family: var(--font-en);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-blue);
+      flex-shrink: 0;
+    }
+
+    .faq-q-text {
+      flex: 1;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--color-blue);
+      border-color: var(--color-blue);
+      transform: rotate(45deg);
+    }
+
+    .faq-icon svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .faq-item.open .faq-icon svg path {
+      stroke: var(--color-white);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px 24px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .faq-answer-inner {
+      padding-top: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .faq-a-label {
+      font-family: var(--font-en);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-gray);
+      flex-shrink: 0;
+    }
+
+    .faq-answer p {
+      font-size: 0.9rem;
+      color: var(--color-gray);
+      line-height: 1.8;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #0F1E3A 60%, #1a2c56 100%);
+      padding: 100px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(59,130,246,0.15) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 14px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--color-blue);
+      color: var(--color-white);
+      font-family: var(--font-jp);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #2563EB;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.45);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--color-white);
+      font-family: var(--font-jp);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 13px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-outline-white:hover {
+      border-color: var(--color-white);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--color-navy-dark);
+      padding: 64px 24px 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo {
+      font-family: var(--font-en);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .footer-brand .logo span {
+      color: var(--color-blue);
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-col ul a:hover {
+      color: var(--color-white);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-bottom-links a:hover {
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .product-layout {
+        gap: 48px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-nav,
+      .header-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .product-section {
+        padding: 70px 0;
+      }
+
+      .product-layout,
+      .product-layout.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+        gap: 36px;
+      }
+
+      .product-layout.reverse .product-info {
+        order: 1;
+      }
+
+      .product-layout.reverse .product-image-wrap {
+        order: 0;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-cards {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px 24px;
+      }
+
+      .steps-grid::before {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .intro-steps {
+        padding: 70px 0;
+      }
+
+      .faq-section {
+        padding: 70px 0;
+      }
+
+      .cta-section {
+        padding: 70px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary,
+      .btn-outline-white {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+    }
+
+    /* ===== PRODUCT SECTION DIVIDER ===== */
+    .product-section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--color-border), transparent);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">Next<span>Bridge</span></a>
+      <nav>
+        <ul class="header-nav">
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="service.html" class="active">サービス</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="recruit.html">採用情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="header-cta">お問い合わせ</a>
+      <button class="hamburger" id="hamburger" aria-label="メニュー">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- モバイルメニュー -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">トップ</a>
+    <a href="service.html" class="active">サービス</a>
+    <a href="company.html">会社概要</a>
+    <a href="recruit.html">採用情報</a>
+    <a href="contact.html" class="mobile-cta">お問い合わせ</a>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="page-hero-eyebrow fade-in">OUR PRODUCTS</div>
+    <h1 class="fade-in fade-in-delay-1">私たちのプロダクト</h1>
+    <p class="fade-in fade-in-delay-2">3つのSaaSで、ビジネスの全体最適を実現します。</p>
+  </section>
+
+  <!-- ===== PRODUCT 01: BridgeCRM ===== -->
+  <section class="product-section" id="bridgecrm">
+    <div class="container">
+      <div class="product-layout">
+        <!-- 情報 -->
+        <div class="product-info fade-in">
+          <div class="product-tag">Product 01</div>
+          <h2 class="product-name">BridgeCRM</h2>
+          <p class="product-catch">顧客管理を、もっとスマートに。</p>
+          <p class="product-desc">
+            営業チームの日常業務を自動化し、顧客との関係構築をデータで強化。リード管理から商談追跡、顧客分析まで一元管理できます。
+          </p>
+
+          <!-- 機能一覧 -->
+          <div class="features-grid">
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>リード管理・スコアリング</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>商談パイプライン管理</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>メール・活動履歴の自動記録</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>顧客セグメンテーション</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>売上予測レポート</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Slack/MAツール連携</span>
+            </div>
+          </div>
+
+          <!-- 料金プラン -->
+          <div class="pricing-title">料金プラン</div>
+          <div class="pricing-cards">
+            <!-- Starter -->
+            <div class="pricing-card">
+              <div class="plan-name">Starter</div>
+              <div class="plan-price">¥9,800<span>/月</span></div>
+              <div class="plan-users">〜10ユーザー</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>リード管理</li>
+                <li>パイプライン</li>
+                <li>基本レポート</li>
+              </ul>
+            </div>
+            <!-- Professional -->
+            <div class="pricing-card featured">
+              <div class="pricing-badge">★ おすすめ</div>
+              <div class="plan-name">Professional</div>
+              <div class="plan-price">¥29,800<span>/月</span></div>
+              <div class="plan-users">〜50ユーザー</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>Starter全機能</li>
+                <li>自動化</li>
+                <li>外部連携</li>
+                <li>高度な分析</li>
+              </ul>
+            </div>
+            <!-- Enterprise -->
+            <div class="pricing-card">
+              <div class="plan-name">Enterprise</div>
+              <div class="plan-price" style="font-size:1.1rem; padding-top:4px;">要お見積り</div>
+              <div class="plan-users">無制限</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>Professional全機能</li>
+                <li>専任サポート</li>
+                <li>カスタマイズ開発</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 画像 -->
+        <div class="product-image-wrap fade-in fade-in-delay-2">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&fit=crop" alt="BridgeCRM" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="product-section-divider"></div>
+
+  <!-- ===== PRODUCT 02: BridgeFlow ===== -->
+  <section class="product-section alt-bg" id="bridgeflow">
+    <div class="container">
+      <div class="product-layout reverse">
+        <!-- 画像 -->
+        <div class="product-image-wrap fade-in">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&fit=crop" alt="BridgeFlow" loading="lazy">
+        </div>
+
+        <!-- 情報 -->
+        <div class="product-info fade-in fade-in-delay-2">
+          <div class="product-tag">Product 02</div>
+          <h2 class="product-name">BridgeFlow</h2>
+          <p class="product-catch">業務フローを、止めない。乱さない。</p>
+          <p class="product-desc">
+            承認フローの自動化から複雑なビジネスプロセスの設計まで、ノーコードで誰でも構築できるBPMツール。
+          </p>
+
+          <!-- 機能一覧 -->
+          <div class="features-grid">
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>ドラッグ＆ドロップのフロー設計</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>多段階承認ワークフロー</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>条件分岐・自動割当</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>モバイル対応申請・承認</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>外部システムAPI連携</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>監査ログ・コンプライアンス対応</span>
+            </div>
+          </div>
+
+          <!-- 料金プラン -->
+          <div class="pricing-title">料金プラン</div>
+          <div class="pricing-cards">
+            <div class="pricing-card">
+              <div class="plan-name">Starter</div>
+              <div class="plan-price">¥14,800<span>/月</span></div>
+              <div class="plan-users">〜20フロー</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>フロー設計</li>
+                <li>承認ワークフロー</li>
+                <li>基本機能</li>
+              </ul>
+            </div>
+            <div class="pricing-card featured">
+              <div class="pricing-badge">★ おすすめ</div>
+              <div class="plan-name">Professional</div>
+              <div class="plan-price">¥39,800<span>/月</span></div>
+              <div class="plan-users">無制限フロー</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>Starter全機能</li>
+                <li>API連携</li>
+                <li>監査ログ</li>
+                <li>高度な自動化</li>
+              </ul>
+            </div>
+            <div class="pricing-card">
+              <div class="plan-name">Enterprise</div>
+              <div class="plan-price" style="font-size:1.1rem; padding-top:4px;">要お見積り</div>
+              <div class="plan-users">無制限</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>Professional全機能</li>
+                <li>専任サポート</li>
+                <li>カスタマイズ開発</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="product-section-divider"></div>
+
+  <!-- ===== PRODUCT 03: BridgeAnalytics ===== -->
+  <section class="product-section" id="bridgeanalytics">
+    <div class="container">
+      <div class="product-layout">
+        <!-- 情報 -->
+        <div class="product-info fade-in">
+          <div class="product-tag">Product 03</div>
+          <h2 class="product-name">BridgeAnalytics</h2>
+          <p class="product-catch">データが、意思決定を変える。</p>
+          <p class="product-desc">
+            複数のデータソースをリアルタイムで統合し、経営ダッシュボードから現場のKPI管理まで対応する次世代分析ツール。
+          </p>
+
+          <!-- 機能一覧 -->
+          <div class="features-grid">
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>リアルタイムダッシュボード</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>50以上のデータコネクタ</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>ドラッグ＆ドロップのレポート作成</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>AIによる異常検知・インサイト</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>チーム共有・アクセス権管理</span>
+            </div>
+            <div class="feature-item">
+              <span class="icon">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="10" cy="10" r="9" stroke="#3B82F6" stroke-width="1.5"/>
+                  <path d="M6 10l3 3 5-5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Googleスプレッドシート/Excel連携</span>
+            </div>
+          </div>
+
+          <!-- 料金プラン -->
+          <div class="pricing-title">料金プラン</div>
+          <div class="pricing-cards">
+            <div class="pricing-card">
+              <div class="plan-name">Starter</div>
+              <div class="plan-price">¥19,800<span>/月</span></div>
+              <div class="plan-users">〜5ユーザー</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>ダッシュボード</li>
+                <li>基本コネクタ</li>
+                <li>レポート作成</li>
+              </ul>
+            </div>
+            <div class="pricing-card featured">
+              <div class="pricing-badge">★ おすすめ</div>
+              <div class="plan-name">Professional</div>
+              <div class="plan-price">¥49,800<span>/月</span></div>
+              <div class="plan-users">〜30ユーザー</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>Starter全機能</li>
+                <li>AIインサイト</li>
+                <li>50以上のコネクタ</li>
+                <li>アクセス権管理</li>
+              </ul>
+            </div>
+            <div class="pricing-card">
+              <div class="plan-name">Enterprise</div>
+              <div class="plan-price" style="font-size:1.1rem; padding-top:4px;">要お見積り</div>
+              <div class="plan-users">無制限</div>
+              <div class="plan-divider"></div>
+              <ul class="plan-features">
+                <li>Professional全機能</li>
+                <li>専任サポート</li>
+                <li>カスタマイズ開発</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 画像 -->
+        <div class="product-image-wrap fade-in fade-in-delay-2">
+          <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=600&fit=crop" alt="BridgeAnalytics" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 導入ステップ ===== -->
+  <section class="intro-steps">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-tag fade-in">ONBOARDING</div>
+        <h2 class="fade-in fade-in-delay-1">導入の流れ</h2>
+        <p class="fade-in fade-in-delay-2">スムーズな導入をご支援する、4つのステップ</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item fade-in">
+          <div class="step-number-wrap">
+            <div>
+              <span class="step-number">Step</span>
+              <span class="step-num-big">01</span>
+            </div>
+          </div>
+          <h3 class="step-title">ヒアリング</h3>
+          <p class="step-desc">貴社の課題や目標を丁寧にお伺いします。</p>
+          <span class="step-duration">1〜2週間</span>
+        </div>
+
+        <div class="step-item fade-in fade-in-delay-1">
+          <div class="step-number-wrap">
+            <div>
+              <span class="step-number">Step</span>
+              <span class="step-num-big">02</span>
+            </div>
+          </div>
+          <h3 class="step-title">設計</h3>
+          <p class="step-desc">要件に合わせた最適な設定・カスタマイズを設計します。</p>
+          <span class="step-duration">2〜4週間</span>
+        </div>
+
+        <div class="step-item fade-in fade-in-delay-2">
+          <div class="step-number-wrap">
+            <div>
+              <span class="step-number">Step</span>
+              <span class="step-num-big">03</span>
+            </div>
+          </div>
+          <h3 class="step-title">導入</h3>
+          <p class="step-desc">データ移行、初期設定、社内トレーニングを実施します。</p>
+          <span class="step-duration">2〜4週間</span>
+        </div>
+
+        <div class="step-item fade-in fade-in-delay-3">
+          <div class="step-number-wrap">
+            <div>
+              <span class="step-number">Step</span>
+              <span class="step-num-big">04</span>
+            </div>
+          </div>
+          <h3 class="step-title">運用サポート</h3>
+          <p class="step-desc">導入後も専任担当者が継続的にサポートします。</p>
+          <span class="step-duration">継続的</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-tag fade-in">FAQ</div>
+        <h2 class="fade-in fade-in-delay-1">よくあるご質問</h2>
+      </div>
+
+      <div class="faq-list">
+        <!-- Q1 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">無料トライアルはありますか？</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2v8M2 6h8" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <span class="faq-a-label">A</span>
+              <p>はい、全プロダクト共通で14日間の無料トライアルをご用意しています。クレジットカード登録不要でご利用いただけます。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item fade-in fade-in-delay-1">
+          <div class="faq-question">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">既存のシステムと連携できますか？</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2v8M2 6h8" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <span class="faq-a-label">A</span>
+              <p>Salesforce、HubSpot、kintone、Slack、Microsoft Teams、主要MAツールなど100以上のシステムとの連携実績があります。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item fade-in fade-in-delay-2">
+          <div class="faq-question">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">データはどこに保存されますか？</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2v8M2 6h8" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <span class="faq-a-label">A</span>
+              <p>データは国内のAWSデータセンター（東京リージョン）に保存されます。ISO 27001認証取得済みで、厳重なセキュリティ体制を維持しています。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item fade-in fade-in-delay-3">
+          <div class="faq-question">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">途中でプランを変更できますか？</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2v8M2 6h8" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <span class="faq-a-label">A</span>
+              <p>はい、いつでもプランのアップグレード・ダウングレードが可能です。変更は翌月から適用されます。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item fade-in fade-in-delay-4">
+          <div class="faq-question">
+            <span class="faq-q-label">Q</span>
+            <span class="faq-q-text">契約期間の縛りはありますか？</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2v8M2 6h8" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <span class="faq-a-label">A</span>
+              <p>月払いプランは縛りなし、年払いプランは最低12ヶ月のご契約となります。年払いは月払い比20%割引となります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="fade-in">まずは14日間、無料でお試しください。</h2>
+      <p class="fade-in fade-in-delay-1">クレジットカード不要・すぐにスタートできます</p>
+      <div class="cta-buttons fade-in fade-in-delay-2">
+        <a href="contact.html" class="btn-primary">無料トライアルを始める</a>
+        <a href="contact.html" class="btn-outline-white">資料をダウンロード</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo">Next<span>Bridge</span></span>
+          <p>テクノロジーで、ビジネスの架け橋になる。<br>私たちは3つのSaaSプロダクトで、企業の成長をご支援します。</p>
+        </div>
+        <div class="footer-col">
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="service.html#bridgecrm">BridgeCRM</a></li>
+            <li><a href="service.html#bridgeflow">BridgeFlow</a></li>
+            <li><a href="service.html#bridgeanalytics">BridgeAnalytics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>会社情報</h4>
+          <ul>
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="recruit.html">採用情報</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>サポート</h4>
+          <ul>
+            <li><a href="#">ヘルプセンター</a></li>
+            <li><a href="#">利用規約</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+            <li><a href="#">セキュリティ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 株式会社NextBridge. All rights reserved.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">利用規約</a></li>
+          <li><a href="#">特定商取引法</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== ハンバーガーメニュー =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', function () {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // メニュー外クリックで閉じる
+    document.addEventListener('click', function (e) {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      }
+    });
+
+    // ===== スクロールアニメーション (IntersectionObserver) =====
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    fadeElements.forEach(function (el) {
+      observer.observe(el);
+    });
+
+    // ===== アコーディオン (FAQ) =====
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(function (item) {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      question.addEventListener('click', function () {
+        const isOpen = item.classList.contains('open');
+
+        // 全て閉じる
+        faqItems.forEach(function (otherItem) {
+          if (otherItem !== item) {
+            otherItem.classList.remove('open');
+            const otherAnswer = otherItem.querySelector('.faq-answer');
+            otherAnswer.style.display = 'none';
+          }
+        });
+
+        // クリックしたものをトグル
+        if (isOpen) {
+          item.classList.remove('open');
+          answer.style.display = 'none';
+        } else {
+          item.classList.add('open');
+          answer.style.display = 'block';
+        }
+      });
+    });
+
+    // ===== ヘッダー スクロール時のスタイル変化 =====
+    const header = document.querySelector('.header');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 60) {
+        header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

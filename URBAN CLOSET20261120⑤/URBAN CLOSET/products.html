@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COLLECTION - 全商品一覧 | URBAN CLOSET</title>
+  <meta name="description" content="URBAN CLOSETの全コレクション一覧。ミニマルで洗練されたユニセックスウェア。">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    (function () {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var isReload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+      if (isReload || window.name !== 'URBAN_CLOSET_ACTIVE') {
+        window.location.replace('index.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- サイトヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="nav-toggle-btn" id="navToggleBtn" aria-label="メニューを開く">
+        <div class="hamburger-icon">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </div>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <a href="index.html" class="site-logo">URBAN CLOSET</a>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="商品を検索">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16" y1="16" x2="21" y2="21"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="cartToggleBtn" aria-label="カートを見る">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- フルスクリーン ナビゲーションメニュー -->
+  <nav class="fullscreen-nav" id="fullscreenNav" aria-label="メインナビゲーション">
+    <div class="fullscreen-nav-header">
+      <span class="site-logo">URBAN CLOSET</span>
+      <button class="nav-close-btn" id="navCloseBtn" aria-label="メニューを閉じる">
+        <span>CLOSE</span>
+        <svg viewBox="0 0 24 24" fill="none">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="fullscreen-nav-body">
+      <div class="nav-menu-item">
+        <a href="index.html" class="nav-menu-link">
+          <span>HOME</span>
+          <span class="jp-sub">トップページ</span>
+        </a>
+      </div>
+      <div class="nav-menu-item">
+        <a href="products.html" class="nav-menu-link">
+          <span>COLLECTION</span>
+          <span class="jp-sub">商品一覧</span>
+        </a>
+      </div>
+      <div class="nav-menu-item">
+        <a href="about.html" class="nav-menu-link">
+          <span>ABOUT</span>
+          <span class="jp-sub">ブランドストーリー</span>
+        </a>
+      </div>
+      <div class="nav-menu-item">
+        <a href="lookbook.html" class="nav-menu-link">
+          <span>LOOKBOOK</span>
+          <span class="jp-sub">ルックブック</span>
+        </a>
+      </div>
+      <div class="nav-menu-item">
+        <a href="contact.html" class="nav-menu-link">
+          <span>CONTACT</span>
+          <span class="jp-sub">お問い合わせ</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="fullscreen-nav-footer">
+      <div>TOKYO / JAPAN &mdash; MINIMAL URBAN WEAR</div>
+      <div class="nav-socials">
+        <a href="#instagram" data-social-modal="instagram">INSTAGRAM</a>
+        <a href="#x" data-social-modal="x">X (TWITTER)</a>
+        <a href="#pinterest" data-social-modal="pinterest">PINTEREST</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 検索モーダル -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-modal-header">
+      <button class="nav-close-btn" id="searchCloseBtn">
+        <span>CLOSE</span>
+        <svg viewBox="0 0 24 24" fill="none">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="search-modal-body">
+      <div class="search-input-wrapper">
+        <input type="text" class="search-input" id="searchInput" placeholder="SEARCH COLLECTION..." autocomplete="off">
+        <button type="button" class="search-submit-btn" id="searchSubmitBtn">SEARCH</button>
+      </div>
+      <div class="search-history" id="searchHistorySection">
+        <div class="search-history-header">
+          <div class="search-suggestions-title">RECENT SEARCHES</div>
+          <button type="button" class="search-history-clear" id="searchHistoryClearBtn">履歴をすべて削除</button>
+        </div>
+        <div class="search-history-tags" id="searchHistoryList"></div>
+      </div>
+      <div class="search-suggestions">
+        <div class="search-suggestions-title">POPULAR KEYWORDS</div>
+        <div class="search-tags">
+          <button type="button" class="search-tag-btn">Tシャツ</button>
+          <button type="button" class="search-tag-btn">コート</button>
+          <button type="button" class="search-tag-btn">スラックス</button>
+          <button type="button" class="search-tag-btn">TOPS</button>
+          <button type="button" class="search-tag-btn">OUTERWEAR</button>
+        </div>
+      </div>
+      <div class="search-results-list" id="searchResultsList"></div>
+    </div>
+  </div>
+
+  <!-- カートドロワー -->
+  <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <span class="cart-drawer-title">SHOPPING BAG</span>
+      <button class="icon-btn" id="cartCloseBtn">
+        <svg viewBox="0 0 24 24" fill="none" style="width:20px;height:20px;">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer-items" id="cartDrawerItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal">
+        <span>SUBTOTAL (TAX INCL.)</span>
+        <span id="cartSubtotalPrice">¥0</span>
+      </div>
+      <button type="button" class="btn-checkout" id="checkoutOpenBtn">PROCEED TO CHECKOUT</button>
+    </div>
+  </aside>
+
+  <!-- トースト通知 -->
+  <div class="toast-notice" id="toastNotice"></div>
+
+  <!-- メインコンテンツ -->
+  <main style="padding-top: calc(var(--header-height) + 40px); padding-bottom: 120px;">
+    <div class="container">
+      
+      <!-- ページヘッダー -->
+      <div class="section-header" style="text-align: left; margin-bottom: 24px;">
+        <span class="section-label">SPRING / SUMMER 2025</span>
+        <h1 class="section-title" style="font-size: clamp(1.8rem, 3.5vw, 2.6rem);">ALL COLLECTION</h1>
+        <p class="section-subtitle">計算されたミニマリズム。都市の日常を再定義する全12ピース。</p>
+      </div>
+
+      <!-- フィルター & ソートツールバー -->
+      <div class="catalog-toolbar">
+        <div class="filter-categories">
+          <button type="button" class="filter-btn is-active" data-category="ALL">ALL</button>
+          <button type="button" class="filter-btn" data-category="TOPS">TOPS</button>
+          <button type="button" class="filter-btn" data-category="BOTTOMS">BOTTOMS</button>
+          <button type="button" class="filter-btn" data-category="OUTERWEAR">OUTERWEAR</button>
+          <button type="button" class="filter-btn" data-category="ACCESSORIES">ACCESSORIES</button>
+        </div>
+
+        <div class="catalog-toolbar-meta">
+          <span style="font-size: 0.75rem; letter-spacing: 0.15em; color: var(--color-text-muted); white-space: nowrap;" id="catalogCount">12 ITEMS</span>
+          <div class="sort-select-wrapper">
+            <select class="sort-select" id="sortSelect" aria-label="ソート順">
+              <option value="featured">おすすめ順</option>
+              <option value="new">新着順</option>
+              <option value="price-asc">価格が低い順</option>
+              <option value="price-desc">価格が高い順</option>
+            </select>
+            <div class="sort-select-icon">
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 商品グリッド（3列×4行 = 12商品） -->
+      <div class="product-grid" id="productCatalogGrid">
+        <!-- JSで12商品すべてレンダリング -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- サイトフッター -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>URBAN CLOSET</h3>
+          <p>都市で生きる人の、新しいワードローブ。時代に流されないミニマルな造形と高い機能美を提案するユニセックスブランドです。</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">SHOP</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?cat=TOPS">Tops</a></li>
+            <li><a href="products.html?cat=BOTTOMS">Bottoms</a></li>
+            <li><a href="products.html?cat=OUTERWEAR">Outerwear</a></li>
+            <li><a href="products.html?cat=ACCESSORIES">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">ABOUT</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">Brand Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+            <li><a href="about.html#movie">Campaign Movie</a></li>
+            <li><a href="contact.html#store">Store Location</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">HELP & INFO</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html#faq">FAQs</a></li>
+            <li><a href="#shipping" data-info-modal="shipping">Shipping & Returns</a></li>
+            <li><a href="#privacy" data-info-modal="privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2025 URBAN CLOSET. ALL RIGHTS RESERVED.</div>
+        <div style="letter-spacing: 0.1em;">DESIGNED FOR CONTEMPORARY URBAN LIFE</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
