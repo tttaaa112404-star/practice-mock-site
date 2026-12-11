@@ -992,8 +992,10 @@ document.addEventListener('DOMContentLoaded', () => {
     lookbookGrid.innerHTML = LOOKBOOK_DATA.map((look, i) => `
       <div class="lookbook-card" data-index="${i}" role="button" tabindex="0" aria-label="${escapeHtml(look.title)}を拡大表示">
         <img src="${look.src}" alt="${escapeHtml(look.title)}" loading="lazy">
-        <div class="lookbook-card-caption">
+        <div class="lookbook-card-header">
           <div class="lookbook-card-title">${escapeHtml(look.title)}</div>
+        </div>
+        <div class="lookbook-card-caption">
           <div class="lookbook-card-sub">${escapeHtml(look.subtitle)}</div>
         </div>
       </div>

@@ -21,7 +21,7 @@
 
   --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: all 0.25s ease;
-  
+
   --header-height: 72px;
   --container-max: 1360px;
 }
@@ -29,7 +29,9 @@
 /* ===================================================
    RESET & BASE STYLES
    =================================================== */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -70,7 +72,8 @@ footer {
 }
 
 /* 日本語テキスト */
-.jp-text, [lang="ja"] {
+.jp-text,
+[lang="ja"] {
   font-family: var(--font-jp);
   font-weight: 300;
   letter-spacing: 0.05em;
@@ -98,7 +101,8 @@ img {
   display: block;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -699,7 +703,7 @@ ul, ol {
   flex-direction: column;
   transform: translateX(100%);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: -4px 0 24px rgba(0,0,0,0.04);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.04);
 }
 
 .cart-drawer.is-open {
@@ -860,6 +864,7 @@ ul, ol {
 
 /* モバイル要件: 2列グリッド */
 @media (max-width: 768px) {
+
   .product-grid,
   .product-grid--4col {
     grid-template-columns: repeat(2, 1fr);
@@ -1132,15 +1137,30 @@ ul, ol {
 .hero-scroll-line {
   width: 1px;
   height: 30px;
-  background-color: rgba(255,255,255,0.6);
+  background-color: rgba(255, 255, 255, 0.6);
   animation: scrollDown 2s infinite ease-in-out;
 }
 
 @keyframes scrollDown {
-  0% { transform: scaleY(0); transform-origin: top; }
-  50% { transform: scaleY(1); transform-origin: top; }
-  50.1% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  50.1% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 
 /* ===================================================
@@ -1244,7 +1264,7 @@ ul, ol {
   left: 0;
   width: 100%;
   padding: 24px;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
   color: var(--color-white);
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -1254,7 +1274,8 @@ ul, ol {
   opacity: 1;
 }
 
-@media (hover: none), (max-width: 768px) {
+@media (hover: none),
+(max-width: 768px) {
   .lookbook-preview-overlay {
     opacity: 1;
   }
@@ -1650,7 +1671,8 @@ ul, ol {
   table-layout: fixed;
 }
 
-.size-table th, .size-table td {
+.size-table th,
+.size-table td {
   padding: 10px 8px;
   text-align: left;
   border-bottom: 1px solid var(--color-border-subtle);
@@ -1663,7 +1685,8 @@ ul, ol {
     letter-spacing: 0.02em;
   }
 
-  .size-table th, .size-table td {
+  .size-table th,
+  .size-table td {
     padding: 8px 4px;
   }
 }
@@ -1694,11 +1717,12 @@ ul, ol {
   direction: rtl;
 }
 
-.about-section-row.reverse > * {
+.about-section-row.reverse>* {
   direction: ltr;
 }
 
 @media (max-width: 860px) {
+
   .about-section-row,
   .about-section-row.reverse {
     grid-template-columns: 1fr;
@@ -1854,7 +1878,6 @@ ul, ol {
   cursor: pointer;
   aspect-ratio: 3 / 4;
   display: block;
-  line-height: 0;
 }
 
 .lookbook-card img {
@@ -1871,42 +1894,66 @@ ul, ol {
   filter: brightness(0.95);
 }
 
+.lookbook-card-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.25) 65%, transparent 100%);
+  color: var(--color-white);
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
 .lookbook-card-caption {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 24px;
-  background: linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 100%);
+  padding: clamp(12px, 2vw, 24px);
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.3) 65%, transparent 100%);
   color: var(--color-white);
+  line-height: 1.5;
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
+.lookbook-card:hover .lookbook-card-header,
 .lookbook-card:hover .lookbook-card-caption {
   opacity: 1;
   transform: translateY(0);
 }
 
-@media (hover: none), (max-width: 768px) {
+@media (hover: none),
+(max-width: 768px) {
+
+  .lookbook-card-header,
   .lookbook-card-caption {
     opacity: 1;
     transform: translateY(0);
+    padding: 12px 12px;
   }
 }
 
 .lookbook-card-title {
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
+  font-size: clamp(0.68rem, 1.1vw, 0.82rem);
+  letter-spacing: 0.14em;
+  line-height: 1.45;
   text-transform: uppercase;
+  word-break: break-word;
 }
 
 .lookbook-card-sub {
-  font-size: 0.72rem;
-  color: rgba(255,255,255,0.7);
-  letter-spacing: 0.08em;
-  margin-top: 4px;
+  font-size: clamp(0.62rem, 0.95vw, 0.72rem);
+  color: rgba(255, 255, 255, 0.82);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  margin-top: 0;
+  word-break: break-word;
 }
 
 /* ライトボックスモーダル */
